@@ -145,6 +145,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
     <p class="lead">Ich schreibe selbst keine Zeile Code. In einem ausführlichen Prompt beschreibe ich, was die Seite können soll: Datenquellen, Rechenregeln, Punktevergabe, Prüfsummen und Layout. Claude setzt das um, ich prüfe die Ergebnisse gegen die Excel-Datei. Mich reizt daran, dass aus Fachwissen und einer genauen Beschreibung ein Werkzeug entsteht, das funktioniert. Wo die KI danebenliegt, schreibe ich das dazu.</p>
     <h3>Änderungen zur Vorversion</h3>
     <ul class="clog">
+      <li><b>10. Dezember 2026:</b> Binomialbaum auf die Rechenlogik vom 21. September 2026 zurückgesetzt. Wieder wählbar sind alle Playoff-Saisonen, auch 02/03 bis 07/08 ohne Rundenangabe. Die Serienausgänge zeigen wieder die Spalte „Pfade“ (Binomialkoeffizienten), Zwischensummen je Team und zwei Nachkommastellen. Fehlen direkte Duelle an einem Spielort, wird dort wieder die Gesamtbilanz beider Spielorte verwendet statt pauschal 50 %. Unentschieden zählen beim Serienstand weder als Sieg noch als Niederlage. Entfernt wurden die hypothetischen Viertelfinal-Paarungen nach aktuellem Tabellenstand, weil die echten Paarungen durch Pre-Playoffs und Gegnerwahl entstehen. Datenstand unverändert (06.12.2026).</li>
       <li><b>07. Dezember 2026:</b> Datenstand auf 06.12.2026 aktualisiert: sieben weitere Spiele der Saison ICE 26/27 aus der 28. Runde ergänzt (FTC–MHC 3:2, EHL–AVSF 6:2, VSV–RBS 6:5 nach Verlängerung, KAC–HCB 3:1, HCI–OLL 2:6, VIC–G99 2:3, HCP–PIV 4:2). Damit sind 191 Spiele des Grunddurchgangs erfasst. Die Spiele der 26. Runde stehen in der Excel-Datei weiterhin unter dem 01.12.2026, die Seite verwendet das offizielle Datum 02.12.2026. Das Spiel HCI–RBS vom 22.11.2026 (2:3) fehlt weiterhin in der Excel-Datei und stammt aus den offiziellen Daten der Liga. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams, Modus): Alle 191 Spiele und die Tabelle ICE 26/27 stimmen mit den offiziellen Daten überein, Werte und Reihung. Alle anderen Saisonen sind unverändert zum Abgleich vom 05. Dezember. Layout und Rechenlogik unverändert.</li>
       <li><b>05. Dezember 2026:</b> Datenstand auf 04.12.2026 aktualisiert: sieben weitere Spiele der Saison ICE 26/27 aus der 27. Runde ergänzt (G99–VSV 4:1, KAC–VIC 3:1, RBS–FTC 5:1, OLL–EHL 2:4, PIV–HCI 0:4, HCB–AVSF 5:3, MHC–HCP 3:4 nach Verlängerung). Damit sind 184 Spiele des Grunddurchgangs erfasst. Die Spiele der 26. Runde stehen in der Excel-Datei weiterhin unter dem 01.12.2026, die Seite verwendet das offizielle Datum 02.12.2026. Das Spiel HCI–RBS vom 22.11.2026 (2:3) fehlt weiterhin in der Excel-Datei und stammt aus den offiziellen Daten der Liga. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams, Modus): Alle 184 Spiele und die Tabelle ICE 26/27 stimmen mit den offiziellen Daten überein, Werte und Reihung. Alle anderen Saisonen sind unverändert zum Abgleich vom 03. Dezember. Layout und Rechenlogik unverändert.</li>
       <li><b>03. Dezember 2026:</b> Datenstand auf 02.12.2026 aktualisiert: sechs weitere Spiele der Saison ICE 26/27 aus der 26. Runde ergänzt (HCI–G99 2:3 nach Verlängerung, AVSF–KAC 2:5, OLL–FTC 2:4, EHL–HCB 1:3, HCP–VIC 4:1, MHC–RBS 2:3 nach Penaltyschießen). Das siebte Spiel der Runde, VSV–PIV, ist auf den 13.12.2026 verlegt. Damit sind 177 Spiele des Grunddurchgangs erfasst. In der Excel-Datei stehen die sechs Spiele unter dem 01.12.2026. Laut Liga wurden sie am 02.12.2026 gespielt, die Seite verwendet dieses Datum. Das Spiel HCI–RBS vom 22.11.2026 (2:3) fehlt weiterhin in der Excel-Datei und stammt aus den offiziellen Daten der Liga. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams, Modus): Alle 177 Spiele und die Tabelle ICE 26/27 stimmen mit den offiziellen Daten überein, Werte und Reihung. Alle anderen Saisonen sind unverändert zum Abgleich vom 01. Dezember. Layout und Rechenlogik unverändert.</li>
@@ -262,11 +263,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;paddin
     <div class="card">
       <h3 style="margin-top:0">Binomialbaum für Serienwahrscheinlichkeiten</h3>
       <div class="controls">
-        <label>Paarung<select id="pSeries" style="min-width:320px"></select></label>
+        <label>Playoff-Saison<select id="pSeason"></select></label>
+        <label>Paarung<select id="pSeries" style="min-width:260px"></select></label>
         <label id="pStateWrap">Stand der Serie<select id="pState"></select></label>
         <label id="pOwnA" style="display:none">Team mit Heimrecht<select id="pA"></select></label>
         <label id="pOwnB" style="display:none">Gegner<select id="pB"></select></label>
       </div>
+      <div id="poInfo"></div>
       <div id="poOut"></div>
     </div>
   </div>
@@ -597,34 +600,54 @@ document.getElementById('hChips').innerHTML = PO_SERIES.map(sr => `<button class
   `<span class="small muted" style="align-self:center">Die Paarungen ${esc(SEASONS[CUR])} folgen nach dem Grunddurchgang (Quelle: <a href="https://www.ice.hockey/saison/spielplan" target="_blank" rel="noopener">ice.hockey</a>).</span>`;
 document.querySelectorAll('#hChips .chip').forEach(c => c.addEventListener('click', ev => setH2H(ev.currentTarget.dataset.a, ev.currentTarget.dataset.b)));
 
-// Wahrscheinlichkeiten für ein Spiel aus Sicht A
+// ---------- Binomialbaum (Rechenlogik wie Version vom 21.09.2026) ----------
+// Alle Playoff-Serien einer Saison, auch aus Saisonen ohne Rundenangabe (Runde „Playoffs“).
+const DETN_PO = {QF:'Viertelfinale', HF:'Halbfinale', F:'Finale', '':'Playoffs'};
+function poSeries(s){
+  const po = GAMES.filter(g => g.s === s && g.r === 'PO');
+  const map = new Map();
+  po.forEach(g => {
+    const det = g.det || '';
+    const k = det + '|' + [g.h, g.a].sort().join('-');
+    if (!map.has(k)) map.set(k, {det, A:g.h, B:g.a, games:[]});
+    map.get(k).games.push(g);
+  });
+  const order = {QF:0, HF:1, F:2, '':3};
+  return [...map.values()].sort((x,y) => (order[x.det] ?? 3) - (order[y.det] ?? 3) || x.games[0].d.localeCompare(y.games[0].d));
+}
+// Wählbare Saisonen: alle mit Playoff-Spielen plus die laufende Saison, neueste zuerst
+const PO_SEASONS = [...new Set(GAMES.filter(g => g.r === 'PO').map(g => g.s).concat([CUR]))].sort((a,b) => b - a);
+// Sieg/Niederlage aus Sicht A (Overtime zählt mit, Unentschieden zählen weder als Sieg noch als Niederlage)
+const isWin = r => r === 'W' || r === 'OTW', isLoss = r => r === 'L' || r === 'OTL';
+const pct2 = x => (x*100).toFixed(2).replace('.',',') + ' %';
+function binomK(n, k){ let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+
+// Wahrscheinlichkeit für ein Spiel aus Sicht A, getrennt nach Spielort:
+// P[ges w] = 0,7 · P[w] (letzte 5 an diesem Spielort) + 0,3 · P[w] (alle Duelle an diesem Spielort)
+// Fehlen Duelle an einem Spielort, gilt dort die Gesamtbilanz beider Spielorte; ohne jedes Duell 50 %.
+// Unentschieden werden herausgerechnet: p = P[ges w] / (P[ges w] + P[ges l]).
 function gameProbs(A, B, before){
   const st = h2hStats(A, B, before);
-  const w = (last, tot) => {
-    const src = last.n ? last : tot;
-    return {
-      pw: 0.7 * src.pw + 0.3 * tot.pw,
-      pl: 0.7 * src.pl + 0.3 * tot.pl,
-    };
+  const mix = (last, tot) => {
+    const base = tot.n ? tot : (st.tot.ges.n ? st.tot.ges : null);
+    if (!base) return {pw:.5, pl:.5, p:.5, fb:false};
+    const src = last.n ? last : base;
+    const pw = 0.7 * src.pw + 0.3 * base.pw, pl = 0.7 * src.pl + 0.3 * base.pl;
+    return {pw, pl, p: (pw + pl) > 0 ? pw / (pw + pl) : .5, fb: !tot.n};
   };
-  const mk = (last, tot) => {
-    if (!tot.n) return {pw:.5, pl:.5, p:.5, raw:false};
-    const x = w(last, tot); const s = x.pw + x.pl;
-    return {pw:x.pw, pl:x.pl, p: s ? x.pw / s : .5, raw:true};
-  };
-  return {st, home: mk(st.l10.heim, st.tot.heim), away: mk(st.l10.ausw, st.tot.ausw)};
+  return {st, home: mix(st.l10.heim, st.tot.heim), away: mix(st.l10.ausw, st.tot.ausw)};
 }
-// Wahrscheinlichkeit, dass A Spiel n (1..7) gewinnt; A hat Heimrecht in ungeraden Spielen
+// Wahrscheinlichkeit, dass A Spiel n (1..7) gewinnt; A hat Heimrecht in den Spielen 1, 3, 5 und 7
 const pGame = (pr, n) => (n % 2 === 1 ? pr.home.p : pr.away.p);
 
+// Rekombinierender Baum: Erreichungswahrscheinlichkeit jedes Serienstands a:b ab dem Stand a0:b0
 function seriesTree(pr, a0, b0){
-  // Knotenwahrscheinlichkeiten in einem rekombinierenden Gitter
   const P = {}; const key = (a,b) => a + ',' + b;
   P[key(a0,b0)] = 1;
   for (let n = a0 + b0; n < 7; n++){
-    for (let a = 0; a <= 4; a++){
-      const b = n - a; if (b < 0 || b > 4) continue;
-      const k = key(a,b); if (!P[k] || a === 4 || b === 4) continue;
+    for (let a = a0; a <= 4; a++){
+      const b = n - a; if (b < b0 || b > 4) continue;
+      const k = key(a,b); if (P[k] === undefined || a === 4 || b === 4) continue;
       const p = pGame(pr, n + 1);
       P[key(a+1,b)] = (P[key(a+1,b)] || 0) + P[k] * p;
       P[key(a,b+1)] = (P[key(a,b+1)] || 0) + P[k] * (1 - p);
@@ -632,16 +655,28 @@ function seriesTree(pr, a0, b0){
   }
   return P;
 }
-const pSeries = document.getElementById('pSeries'), pState = document.getElementById('pState');
+
+const pSeason = document.getElementById('pSeason'), pSeries = document.getElementById('pSeries'), pState = document.getElementById('pState');
 const pA = document.getElementById('pA'), pB = document.getElementById('pB');
-// Hypothetische Viertelfinals nach aktuellem Tabellenstand
-const curSt = standings(CUR);
-const HYP = curSt.length >= 8 ? [[0,7],[1,6],[2,5],[3,4]].map(([i,j]) => ({A:curSt[i].c, B:curSt[j].c, ri:i+1, rj:j+1})) : [];
-pSeries.innerHTML =
-  `<optgroup label="${esc(SEASONS[PO_SEASON])} – gespielte Serien">` + PO_SERIES.map((sr,i) => `<option value="s${i}">${DETN[sr.det]}: ${sr.A} – ${sr.B}</option>`).join('') + '</optgroup>' +
-  (HYP.length ? `<optgroup label="${esc(SEASONS[CUR])} – hypothetisch (aktueller Tabellenstand)">` + HYP.map((x,i) => `<option value="h${i}">${x.ri}. ${x.A} – ${x.rj}. ${x.B}</option>`).join('') + '</optgroup>' : '') +
-  '<option value="own">Eigene Paarung wählen …</option>';
+const poCur = () => poSeries(+pSeason.value);
+pSeason.innerHTML = PO_SEASONS.map(s => `<option value="${s}">${esc(SEASONS[s])}${GAMES.some(g => g.s === s && g.r === 'PO') ? '' : ' (Grunddurchgang läuft)'}</option>`).join('');
+function fillPairs(){
+  const s = +pSeason.value, S = poSeries(s);
+  let h = '', cur = null;
+  S.forEach((sr, i) => {
+    if (sr.det !== cur){ if (cur !== null) h += '</optgroup>'; h += `<optgroup label="${DETN_PO[sr.det]}">`; cur = sr.det; }
+    const w = sr.games.filter(g => isWin(res(g, sr.A))).length, l = sr.games.filter(g => isLoss(res(g, sr.A))).length;
+    h += `<option value="s${i}">${sr.A} – ${sr.B} (${w}:${l})</option>`;
+  });
+  if (cur !== null) h += '</optgroup>';
+  h += '<optgroup label="Frei wählen"><option value="own">Eigene Paarung …</option></optgroup>';
+  pSeries.innerHTML = h;
+  document.getElementById('poInfo').innerHTML = S.length ? '' :
+    `<div class="note small">${esc(SEASONS[s])}: Der Grunddurchgang läuft, Playoff-Paarungen gibt es noch nicht. Die offiziellen Paarungen erscheinen nach dem Grunddurchgang auf <a href="https://www.ice.hockey/saison/spielplan" target="_blank" rel="noopener">ice.hockey</a>. Bis dahin lässt sich jede Paarung frei wählen.</div>`;
+  fillState(); renderPO();
+}
 linkPair(pA, pB, () => renderPO(), '– Team wählen –', 'KAC', 'VSV');
+pSeason.addEventListener('change', fillPairs);
 pSeries.addEventListener('change', () => { fillState(); renderPO(); });
 pState.addEventListener('change', renderPO);
 function fillState(){
@@ -650,50 +685,56 @@ function fillState(){
   document.getElementById('pOwnB').style.display = v === 'own' ? '' : 'none';
   document.getElementById('pStateWrap').style.display = v[0] === 's' ? '' : 'none';
   if (v[0] === 's'){
-    const sr = PO_SERIES[+v.slice(1)];
-    let a = 0, b = 0, h = '<option value="0">vor Spiel 1 (0:0)</option>';
-    sr.games.forEach((g,i) => { if (res(g, sr.A) === 'W' || res(g, sr.A) === 'OTW') a++; else b++; h += `<option value="${i+1}">nach Spiel ${i+1} (${a}:${b})</option>`; });
+    const sr = poCur()[+v.slice(1)];
+    let a = 0, b = 0, h = '<option value="0">Serienbeginn (0:0)</option>';
+    sr.games.forEach((g,i) => { const r = res(g, sr.A); if (isWin(r)) a++; else if (isLoss(r)) b++; h += `<option value="${i+1}">nach Spiel ${i+1} (${a}:${b})</option>`; });
     pState.innerHTML = h;
   }
 }
 function renderPO(){
   const v = pSeries.value, out = document.getElementById('poOut');
-  let A, B, before = null, played = [], info = '';
+  let A, B, before = null, played = [], all = [], title;
   if (v[0] === 's'){
-    const sr = PO_SERIES[+v.slice(1)];
-    A = sr.A; B = sr.B; before = sr.games[0].d; played = sr.games.slice(0, +pState.value);
-    info = `${DETN[sr.det]} ${esc(SEASONS[PO_SEASON])}. Datenbasis: alle Duelle vor Serienbeginn (${fmtDate(before)}), damit die Prognose nicht das Ergebnis kennt.`;
-  } else if (v[0] === 'h'){
-    const x = HYP[+v.slice(1)]; A = x.A; B = x.B;
-    info = `Hypothetische Paarung nach dem aktuellen Tabellenstand ${esc(SEASONS[CUR])} (1.–8., 2.–7., …). Die tatsächlichen Paarungen entstehen durch die Gegnerwahl der Top 3 und werden auf <a href="https://www.ice.hockey/saison/spielplan" target="_blank" rel="noopener">ice.hockey</a> veröffentlicht.`;
+    const s = +pSeason.value, sr = poCur()[+v.slice(1)];
+    A = sr.A; B = sr.B; before = sr.games[0].d; all = sr.games; played = sr.games.slice(0, +pState.value);
+    title = `${DETN_PO[sr.det]} ${SEASONS[s]}: ${tn(A)} (Heimrecht) gegen ${tn(B)}`;
   } else {
     A = pA.value; B = pB.value;
-    if (!A || !B){ out.innerHTML = '<p class="muted">Bitte zwei Teams wählen.</p>'; return; }
-    info = 'Eigene Paarung. Das erstgenannte Team hat Heimrecht.';
+    if (!A || !B){ out.innerHTML = '<p class="muted">Bitte das Team mit Heimrecht und den Gegner wählen.</p>'; return; }
+    title = `${tn(A)} (Heimrecht) gegen ${tn(B)}`;
   }
-  const pr = gameProbs(A, B, before);
+  const pr = gameProbs(A, B, before), st = pr.st;
   let a0 = 0, b0 = 0;
-  played.forEach(g => { const r = res(g, A); if (r === 'W' || r === 'OTW') a0++; else b0++; });
+  played.forEach(g => { const r = res(g, A); if (isWin(r)) a0++; else if (isLoss(r)) b0++; });
   const P = seriesTree(pr, a0, b0);
-  const outc = [];
-  for (let b = 0; b <= 3; b++) outc.push({lab:`${A} 4:${b}`, p:P[`4,${b}`] || 0, n:4+b, win:true});
-  for (let a = 0; a <= 3; a++) outc.push({lab:`${B} 4:${a}`, p:P[`${a},4`] || 0, n:4+a, win:false});
-  const pA4 = outc.filter(o => o.win).reduce((s,o) => s+o.p, 0), sum = outc.reduce((s,o) => s+o.p, 0);
-  const ok = Math.abs(sum - 1) < 1e-9;
-  let h = `<p class="small muted">${info}</p>`;
-  h += `<div class="kpis"><div class="kpi"><div class="v">${pct(pA4)}</div><div class="t">Serie ${esc(A)} (${esc(tn(A))})</div></div><div class="kpi"><div class="v">${pct(1-pA4)}</div><div class="t">Serie ${esc(B)} (${esc(tn(B))})</div></div><div class="kpi"><div class="v">${a0}:${b0}</div><div class="t">aktueller Serienstand</div></div><div class="kpi"><div class="v">${pct(pr.home.p)} / ${pct(pr.away.p)}</div><div class="t">P[ges w] ${esc(A)} Heim / Auswärts</div></div></div>`;
-  if (!pr.st.all.length) h += `<div class="note">Keine direkten Duelle in der Datenbasis, daher wird mit 50 % je Spiel gerechnet.</div>`;
-  h += `<div class="tblwrap" style="margin:12px 0"><table><thead><tr><th class="l">Spielort ${esc(A)}</th><th>P[w] letzte 5</th><th>P[w] gesamt</th><th>P[ges w]</th><th>P[l] letzte 5</th><th>P[l] gesamt</th><th>P[ges l]</th><th>normiert (ohne TIE)</th></tr></thead><tbody>`;
-  [['Heim', pr.st.l10.heim, pr.st.tot.heim, pr.home], ['Auswärts', pr.st.l10.ausw, pr.st.tot.ausw, pr.away]].forEach(([l, a, t, x]) => {
-    h += `<tr><td class="l">${l}</td><td class="num">${a.n?pct(a.pw):'–'}</td><td class="num">${t.n?pct(t.pw):'–'}</td><td class="num">${pct(x.pw)}</td><td class="num">${a.n?pct(a.pl):'–'}</td><td class="num">${t.n?pct(t.pl):'–'}</td><td class="num">${pct(x.pl)}</td><td class="num"><b>${pct(x.p)}</b> / ${pct(1-x.p)}</td></tr>`;
-  });
-  h += '</tbody></table></div>';
-  h += `<p class="small muted">P[ges w] = 0,7 · P[w] (letzte 10: 5 Heim / 5 Auswärts) + 0,3 · P[w] (gesamt), getrennt nach Heim- und Auswärtsspiel. Da es in den Playoffs kein Unentschieden gibt, werden P[ges w] und P[ges l] auf 100 % normiert. ${esc(A)} spielt in den Spielen 1, 3, 5 und 7 zu Hause.</p>`;
+  let h = `<h3 style="margin-top:0">${esc(title)}</h3>`;
+  if (!st.all.length) h += `<div class="note">Keine direkten Duelle vor dieser Serie in den Daten. Ohne Head-to-Head-Basis wird mit 50 % je Spiel gerechnet.</div>`;
+  else if (pr.home.fb || pr.away.fb) h += `<div class="note small">Für einen Spielort fehlen direkte Duelle; dort wird die Gesamtbilanz beider Spielorte verwendet.</div>`;
+  h += `<div class="kpis">` +
+    `<div class="kpi"><div class="t">P[ges w] Heimspiel ${esc(A)}</div><div class="v">${pct(pr.home.p)}</div><div class="t">0,7 × letzte 5 + 0,3 × gesamt: Sieg ${pct(pr.home.pw)}, Niederlage ${pct(pr.home.pl)}</div></div>` +
+    `<div class="kpi"><div class="t">P[ges w] Auswärtsspiel ${esc(A)}</div><div class="v">${pct(pr.away.p)}</div><div class="t">0,7 × letzte 5 + 0,3 × gesamt: Sieg ${pct(pr.away.pw)}, Niederlage ${pct(pr.away.pl)}</div></div>` +
+    `</div>`;
+  const row = (lab, c) => `<tr><td class="l">${lab}</td><td class="num">${c.n}</td><td class="num">${c.n ? pct(c.pw) : '–'}</td><td class="num">${c.n ? pct(c.pl) : '–'}</td></tr>`;
+  h += `<div class="tblwrap" style="margin:18px 0 12px"><table><thead><tr><th class="l">Head-to-Head-Basis ${esc(A)} gegen ${esc(B)}${before ? ' (nur Spiele vor dem ' + fmtDate(before) + ')' : ''}</th><th>Spiele</th><th>P[w]</th><th>P[l]</th></tr></thead><tbody>` +
+    row('Heim gesamt', st.tot.heim) + row('Heim letzte 5', st.l10.heim) + row('Auswärts gesamt', st.tot.ausw) + row('Auswärts letzte 5', st.l10.ausw) + '</tbody></table></div>';
   h += '<div class="tree">' + treeSVG(pr, P, A, B, a0, b0) + '</div>';
-  h += `<h3>Serienausgänge</h3><div class="tblwrap"><table><thead><tr><th class="l">Ausgang</th><th>Spiele</th><th>Wahrscheinlichkeit</th></tr></thead><tbody>`;
-  outc.forEach(o => { h += `<tr><td class="l ${o.win?'pos':'neg'}">${o.lab}</td><td class="num">${o.n}</td><td class="num">${o.p>0?pct(o.p):'–'}</td></tr>`; });
-  h += `<tr><td class="l"><b>Summe (Test)</b></td><td></td><td class="num ${ok?'ok':'bad'}">${pct(sum)} ${ok?'✓':'✗'}</td></tr></tbody></table></div>`;
-  h += `<p class="small muted">Bei gleicher Siegwahrscheinlichkeit p in allen Spielen gilt: 4:0 = p⁴, 4:1 = 4·p⁴·(1−p), 4:2 = 10·p⁴·(1−p)², 4:3 = 20·p⁴·(1−p)³. Weil sich hier Heim- und Auswärtswahrscheinlichkeit unterscheiden, wird jeder Pfad des Baums einzeln multipliziert und dann aufsummiert. Rechnerisch ist das exakt, die Summe aller Ausgänge ergibt 100 %.</p>`;
+  // Serienausgänge mit Pfadanzahl (Binomialkoeffizient ab dem aktuellen Serienstand)
+  let t = `<h3>Serienausgänge</h3><div class="tblwrap"><table><thead><tr><th class="l">Serienausgang</th><th>Spiele</th><th>Pfade</th><th>Wahrscheinlichkeit</th></tr></thead><tbody>`;
+  let sa = 0, sb = 0;
+  for (let l = b0; l <= 3; l++){ const p = P[`4,${l}`]; if (p === undefined) continue; sa += p;
+    t += `<tr><td class="l pos">${esc(A)} gewinnt 4:${l}</td><td class="num">${4+l}</td><td class="num">${binomK(3 - a0 + l - b0, l - b0)}</td><td class="num">${pct2(p)}</td></tr>`; }
+  t += `<tr><td class="l"><b>${esc(A)} gewinnt die Serie</b></td><td></td><td></td><td class="num"><b>${pct2(sa)}</b></td></tr>`;
+  for (let a = a0; a <= 3; a++){ const p = P[`${a},4`]; if (p === undefined) continue; sb += p;
+    t += `<tr><td class="l neg">${esc(B)} gewinnt 4:${a}</td><td class="num">${4+a}</td><td class="num">${binomK(3 - b0 + a - a0, a - a0)}</td><td class="num">${pct2(p)}</td></tr>`; }
+  t += `<tr><td class="l"><b>${esc(B)} gewinnt die Serie</b></td><td></td><td></td><td class="num"><b>${pct2(sb)}</b></td></tr>`;
+  const sum = sa + sb, ok = Math.abs(sum - 1) < 1e-9;
+  t += `<tr><td class="l">Test: Summe aller Ausgänge</td><td></td><td></td><td class="num ${ok ? 'ok' : 'bad'}">${pct2(sum)} ${ok ? '✓' : '✗'}</td></tr></tbody></table></div>`;
+  h += t;
+  if (all.length){
+    const fw = all.filter(g => isWin(res(g, A))).length, fl = all.filter(g => isLoss(res(g, A))).length;
+    h += `<p class="small muted">Tatsächlicher Ausgang: ${esc(A)} ${fw}:${fl} ${esc(B)}. Mit der Auswahl „Stand der Serie“ rechnet der Baum ab jedem Zwischenstand nur noch die verbleibenden Spiele.</p>`;
+  }
+  h += `<p class="small muted">Heimrecht hat das erstgenannte Team; die Spielorte wechseln Heim, Auswärts, Heim … (max. 7 Spiele). Weil Heim- und Auswärtswahrscheinlichkeit verschieden sind, wird jeder Pfad einzeln multipliziert; die Pfadanzahl entspricht den Binomialkoeffizienten 1, 4, 10, 20 aus der Formel mit konstanter Wahrscheinlichkeit. Unentschieden aus älteren Saisonen werden herausgerechnet (P[ges w] / (P[ges w] + P[ges l])), weil ein Playoff-Spiel immer einen Sieger hat. Für vergangene Serien zählen nur Duelle vor dem ersten Spiel der Serie.</p>`;
   if (played.length){
     h += `<h3>Bereits gespielt</h3><div class="tblwrap"><table><thead><tr><th class="l">Spiel</th><th class="l">Datum</th><th class="l">Heim</th><th>Ergebnis</th><th class="l">Gast</th></tr></thead><tbody>`;
     played.forEach((g,i) => { h += `<tr><td class="l">${i+1}</td><td class="l num">${fmtDate(g.d)}</td><td class="l">${badge(g.h)}</td><td class="num"><b>${g.gh}:${g.ga}</b>${g.ot?' <span class="muted small">OT</span>':''}</td><td class="l">${badge(g.a)}</td></tr>`; });
@@ -714,14 +755,14 @@ function treeSVG(pr, P, A, B, a0, b0){
     [[a+1,b,p,'#3fa46a'],[a,b+1,1-p,'#e0666e']].forEach(([a2,b2,q,col]) => {
       const x2 = x(n+1), y2 = y(a2-b2);
       edges += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="1.4" opacity=".7"/>`;
-      edges += `<text x="${(x1+x2)/2}" y="${(y1+y2)/2 + (a2>a?-5:12)}" text-anchor="middle" fill="${col}" font-size="10">${(q*100).toFixed(1)}%</text>`;
+      edges += `<text x="${(x1+x2)/2}" y="${(y1+y2)/2 + (a2>a?-5:12)}" text-anchor="middle" fill="${col}" font-size="10">${(q*100).toFixed(1).replace('.',',')} %</text>`;
     });
   });
   keys.forEach(([a,b]) => {
     const n = a + b, pr2 = P[a+','+b], term = a === 4 || b === 4;
     const fill = term ? (a === 4 ? 'rgba(63,164,106,.25)' : 'rgba(224,102,110,.25)') : '#18212d';
     const stroke = term ? (a === 4 ? '#3fa46a' : '#e0666e') : '#c9a84c';
-    nodes += `<g><rect x="${x(n)-30}" y="${y(a-b)-15}" width="60" height="30" rx="5" fill="${fill}" stroke="${stroke}"/><text x="${x(n)}" y="${y(a-b)-2}" text-anchor="middle" fill="#e6e9ee" font-size="11" font-weight="600">${a}:${b}</text><text x="${x(n)}" y="${y(a-b)+10}" text-anchor="middle" fill="#e2c77a" font-size="9.5">${(pr2*100).toFixed(1)}%</text></g>`;
+    nodes += `<g><rect x="${x(n)-30}" y="${y(a-b)-15}" width="60" height="30" rx="5" fill="${fill}" stroke="${stroke}"/><text x="${x(n)}" y="${y(a-b)-2}" text-anchor="middle" fill="#e6e9ee" font-size="11" font-weight="600">${a}:${b}</text><text x="${x(n)}" y="${y(a-b)+10}" text-anchor="middle" fill="#e2c77a" font-size="9.5">${(pr2*100).toFixed(1).replace('.',',')} %</text></g>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif" role="img" aria-label="Binomialbaum ${esc(A)} gegen ${esc(B)}">${labels}${edges}${nodes}<text x="10" y="${H-10}" fill="#93a0ae" font-size="11">Ast nach oben (grün): Sieg ${esc(A)} · Ast nach unten (rot): Sieg ${esc(B)} · Knoten: Serienstand ${esc(A)}:${esc(B)} und Erreichungswahrscheinlichkeit</text></svg>`;
 }
@@ -925,7 +966,7 @@ document.getElementById('linksAT').innerHTML = ['KAC','VSV','RBS','VIC','HCI','G
 document.getElementById('linksINT').innerHTML = ['HCB','HCP','AVSF','FTC','OLL','MHC'].map(teamLink).join('');
 
 // ---------- Start ----------
-renderTable(); renderGames(); renderH2H(); fillState(); renderPO(); renderPoisson();
+renderTable(); renderGames(); renderH2H(); fillPairs(); renderPoisson();
 </script>
 </body>
 </html>
