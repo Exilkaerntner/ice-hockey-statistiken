@@ -5,261 +5,277 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ICE Hockey Statistiken – Exilkärntner</title>
 <meta name="description" content="Hobby-Projekt mit Ergebnissen, Tabellen, Head-to-Head-Vergleichen und Wahrscheinlichkeiten der ICE Hockey League und ihrer Vorgängerligen seit der Alpenliga 98/99, dazu die Kärntner Derbys seit 1950.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏒</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Big+Shoulders+Display:wght@800&display=swap" rel="stylesheet">
 <style>
-/* ===== Design-Token (DESIGN.md Abschnitt 7) ===== */
+/* ===== Design-Token v7 „Eisfläche“ (DESIGN.md Abschnitt 16): nur sechs Farben, Abstufungen nur als Deckkraft ===== */
 :root{
-  --nacht:#0b1622; --nacht-2:#111f2e;
-  --grund:#ffffff; --flaeche:#f2f5f8; --linie:#d8e0e8; --text:#0b1622; --text-2:#4a5a6a;
-  --gold:#8a6a12; --gold-rahmen:#c9a84c; --blau:#1f62b8; --rot:#b3262f; --gruen:#1e7a45;
-  /* Rahmen ist immer dunkel: Textfarben des Rahmens entsprechen den dunklen Token */
-  --r-text:#e8eef4; --r-text-2:#9fb0c0; --r-linie:#263544; --r-blau:#6aa8f0;
-  /* Diagramme */
-  --team-a:#1f6fd1; --team-b:#b8860b; --neutral:#6b7b8b;
-  --m1:#8db6ea; --m2:#5f97de; --m3:#3a7bd0; --m4:#245fb0; --m5:#16468a; --m6:#0d2f5e;
-  --mt1:#000000; --mt2:#000000; --mt3:#000000; --mt4:#ffffff; --mt5:#ffffff; --mt6:#ffffff;
-  --display:'Barlow Condensed','Arial Narrow',sans-serif;
-  --body:'Inter',system-ui,Arial,sans-serif;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --grund:#0e1823; --flaeche:#15212e; --linie:#263544; --text:#e8eef4; --text-2:#9fb0c0;
-    --gold:#c9a84c; --blau:#6aa8f0; --rot:#f0626b; --gruen:#4cc283;
-    --team-a:#4d94ec; --team-b:#c4961f; --neutral:#8a9bab;
-    --m1:#2a5d96; --m2:#3570b4; --m3:#4685d0; --m4:#64a0e3; --m5:#93bff0; --m6:#c8def8;
-    --mt1:#ffffff; --mt2:#ffffff; --mt3:#0b1622; --mt4:#0b1622; --mt5:#0b1622; --mt6:#0b1622;
-  }
+  --eis:#EDF2F5; --tinte:#16232C; --tinte-hell:#51616C; --blau:#1D4F9C; --rot:#C8102E; --torraum:#A9CDE8;
+  --linie:rgba(22,35,44,.18); --hover:rgba(22,35,44,.05); --hl:rgba(169,205,232,.35);
+  /* Diagramme: Team A Blau (durchgezogen), Team B Tinte (gestrichelt), Unentschieden Tinte hell */
+  --team-a:#1D4F9C; --team-b:#16232C; --neutral:#51616C;
+  /* Poisson-Matrix: Blau in sechs Deckkraft-Stufen; Schrift Tinte bis 50 %, Eis ab 82 % (je mind. 4,5:1) */
+  --m1:rgba(29,79,156,.10); --m2:rgba(29,79,156,.22); --m3:rgba(29,79,156,.36); --m4:rgba(29,79,156,.50); --m5:rgba(29,79,156,.82); --m6:rgba(29,79,156,.96);
+  --mt1:#16232C; --mt2:#16232C; --mt3:#16232C; --mt4:#16232C; --mt5:#EDF2F5; --mt6:#EDF2F5;
+  --display:'Big Shoulders Display','Arial Narrow',sans-serif;
+  --body:'Archivo',system-ui,Arial,sans-serif;
+  color-scheme:light;
 }
 
 /* ===== Grundlagen ===== */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--grund);color:var(--text);font:400 16px/1.55 var(--body);overflow-x:hidden}
-h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.15;margin:0 0 .5em;letter-spacing:.01em}
-h1{font-size:clamp(32px,4vw,44px)}
-h2{font-size:24px;margin-top:1.4em}
-h3{font-size:20px;margin-top:1.2em}
-h4{font-size:16px;font-family:var(--body);font-weight:600;margin:1em 0 .4em}
+body{margin:0;background:var(--eis);color:var(--tinte);font:400 16px/1.55 var(--body);overflow-x:hidden;font-variant-numeric:tabular-nums}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.05;margin:0 0 .4em;letter-spacing:.005em}
+h1{font-size:clamp(36px,4.6vw,50px)}
+h2{font-size:28px;margin-top:1.3em}
+h3{font:500 19px/1.3 var(--body);margin:1.2em 0 .4em}
+h4{font:500 16px/1.4 var(--body);margin:1em 0 .4em}
+b,strong,th{font-weight:500}
 p{margin:0 0 .8em}
 a{color:var(--blau);text-underline-offset:2px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--blau);outline-offset:2px}
-.frame :focus-visible,.mainnav :focus-visible,.foot :focus-visible{outline-color:var(--r-blau)}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 .small{font-size:13px}
-.muted{color:var(--text-2)}
+.muted{color:var(--tinte-hell)}
 .center{text-align:center}
 .vh,.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--grund);color:var(--text);padding:10px 14px;border-radius:4px}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--eis);color:var(--tinte);border:1px solid var(--tinte);padding:10px 14px;border-radius:2px}
 .skip:focus{top:8px}
 
-/* ===== Rahmen: Ergebnisleiste, Kopf ===== */
-.frame{background:var(--nacht);color:var(--r-text)}
-.ticker{border-bottom:1px solid var(--r-linie)}
+/* ===== Rahmen: Ergebnisleiste (nicht auf der Startseite), Kopf ===== */
+.frame{background:var(--eis);color:var(--tinte)}
+.ticker{border-bottom:1px solid var(--linie)}
 .tk-wrap{display:flex;align-items:stretch;gap:6px;padding-top:8px;padding-bottom:8px}
-.tk-btn{flex:0 0 36px;min-height:44px;background:var(--nacht-2);color:var(--r-text);border:1px solid var(--r-linie);border-radius:4px;font:600 22px/1 var(--display);cursor:pointer}
-.tk-btn:hover{border-color:var(--gold-rahmen)}
-.tk-track{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--r-linie) transparent;padding-bottom:2px}
+.tk-btn{flex:0 0 36px;min-height:44px;background:transparent;color:var(--tinte);border:1px solid var(--tinte-hell);border-radius:2px;font:500 22px/1 var(--body);cursor:pointer}
+.tk-btn:hover{border-color:var(--blau);color:var(--blau)}
+.tk-track{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--tinte-hell) transparent;padding-bottom:2px}
 .tk-day{display:flex;gap:6px;flex:0 0 auto}
-.tk-date{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:46px;font:700 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--gold-rahmen);scroll-snap-align:start}
-.tk-date span:last-child{color:var(--r-text-2);font-weight:600}
-.tk-card{position:relative;flex:0 0 auto;width:118px;display:block;background:var(--nacht-2);border:1px solid var(--r-linie);border-radius:4px;padding:6px 10px 7px;color:var(--r-text);text-decoration:none;scroll-snap-align:start}
-.tk-card:hover{border-color:var(--gold-rahmen)}
-.tk-status{display:block;font:600 13px/1.2 var(--display);text-transform:uppercase;letter-spacing:.06em;color:var(--r-text-2);margin-bottom:2px}
-.tk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--r-text-2)}
-.tk-row b{font:600 20px/1.25 var(--display);color:var(--r-text-2)}
-.tk-row.win,.tk-row.win b{color:var(--r-text);font-weight:700}
-.tk-empty{align-self:center;color:var(--r-text-2);font-size:13px;padding:10px 4px}
-.masthead{border-bottom:1px solid var(--r-linie)}
-.mh-wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap;padding-top:14px;padding-bottom:12px}
-.brand{margin:0;font:700 clamp(24px,3vw,30px)/1.1 var(--display);letter-spacing:.01em}
-.brand a{color:var(--r-text);text-decoration:none}
-.brand a::after{content:"";display:block;width:44px;height:3px;background:var(--gold-rahmen);margin-top:6px}
-.brand-sub{margin:6px 0 0;color:var(--r-text-2);font-size:13px}
-.stand{margin:0;color:var(--r-text-2);font-size:13px}
+.tk-date{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:46px;font:500 13px/1.3 var(--body);color:var(--tinte);scroll-snap-align:start}
+.tk-date span:last-child{color:var(--tinte-hell);font-weight:400}
+.tk-card{position:relative;flex:0 0 auto;width:118px;display:block;background:transparent;border:1px solid var(--linie);border-radius:2px;padding:6px 10px 7px;color:var(--tinte);text-decoration:none;scroll-snap-align:start}
+.tk-card:hover{border-color:var(--blau)}
+.tk-status{display:block;font:400 13px/1.2 var(--body);color:var(--tinte-hell);margin-bottom:3px}
+.tk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--tinte-hell)}
+.tk-row b{font:800 22px/1.15 var(--display);color:var(--tinte-hell)}
+.tk-row.win,.tk-row.win b{color:var(--tinte)}
+.tk-empty{align-self:center;color:var(--tinte-hell);font-size:13px;padding:10px 4px}
+.masthead{border-bottom:1px solid var(--linie)}
+.mh-wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap;padding-top:18px;padding-bottom:14px}
+.brand{margin:0;font:800 clamp(30px,3.6vw,38px)/1 var(--display);letter-spacing:.005em}
+.brand a{color:var(--tinte);text-decoration:none}
+.brand-sub{margin:6px 0 0;color:var(--tinte-hell);font-size:13px}
+.stand{margin:0;color:var(--tinte-hell);font-size:13px}
 
 /* ===== Navigation ===== */
-.mainnav{position:sticky;top:0;z-index:30;background:var(--nacht);border-bottom:1px solid var(--r-linie)}
+.mainnav{position:sticky;top:0;z-index:30;background:var(--eis);border-bottom:1px solid var(--tinte)}
 .nav-wrap{display:flex;align-items:center}
 .mainnav ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
-.mainnav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--r-text-2);text-decoration:none;font:600 17px/1 var(--display);text-transform:uppercase;letter-spacing:.07em;border-bottom:3px solid transparent}
-.mainnav a:hover{color:var(--r-text)}
-.mainnav a[aria-current="page"]{color:var(--r-text);border-bottom-color:var(--gold-rahmen)}
-.menu-btn{display:none;min-height:44px;margin:4px 0;padding:0 16px;background:var(--nacht-2);color:var(--r-text);border:1px solid var(--r-linie);border-radius:4px;font:600 17px/1 var(--display);text-transform:uppercase;letter-spacing:.07em;cursor:pointer}
+.mainnav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--tinte-hell);text-decoration:none;font:500 16px/1 var(--body);border-bottom:3px solid transparent}
+.mainnav li:first-child a{padding-left:0}
+.mainnav a:hover{color:var(--tinte)}
+.mainnav a[aria-current="page"]{color:var(--tinte);border-bottom-color:var(--blau)}
+.menu-btn{display:none;min-height:44px;margin:4px 0;padding:0 16px;background:transparent;color:var(--tinte);border:1px solid var(--tinte-hell);border-radius:2px;font:500 16px/1 var(--body);cursor:pointer}
 @media (max-width:719px){
   .menu-btn{display:block}
   .nav-wrap{flex-wrap:wrap}
   .mainnav ul{display:none;flex-direction:column;width:100%;padding-bottom:6px}
   .mainnav ul.open{display:flex}
-  .mainnav a{border-bottom:0;border-left:3px solid transparent;min-height:44px}
-  .mainnav a[aria-current="page"]{border-left-color:var(--gold-rahmen)}
+  .mainnav a,.mainnav li:first-child a{border-bottom:0;border-left:3px solid transparent;min-height:44px;padding-left:12px}
+  .mainnav a[aria-current="page"]{border-left-color:var(--blau)}
 }
 
 /* ===== Inhalt ===== */
-main{padding:22px 0 56px;min-height:60vh}
+main{padding:26px 0 56px;min-height:60vh}
 main:focus{outline:none}
 .page-head{margin:4px 0 18px}
 .page-head h1{margin:0}
 .page-head h1:focus,.profile h1:focus{outline:none}
-.lede{margin:6px 0 0;color:var(--text-2)}
+.lede{margin:6px 0 0;color:var(--tinte-hell)}
 .lead{max-width:72ch}
 .block{margin-top:30px}
 .block > h2:first-child{margin-top:0}
-.note{border-left:3px solid var(--gold);background:var(--flaeche);padding:10px 14px;border-radius:0 4px 4px 0;margin:14px 0;max-width:80ch}
+.note{border-left:3px solid var(--blau);padding:4px 0 4px 14px;margin:14px 0;max-width:80ch}
 .controls{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:flex-end;margin:14px 0 16px}
-.controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--text-2)}
-select,input.num,.btn{min-height:44px;font:400 16px var(--body);color:var(--text);background:var(--flaeche);border:1px solid var(--linie);border-radius:4px;padding:8px 12px}
+.controls label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--tinte-hell)}
+select,input.num,.btn{min-height:44px;font:400 16px var(--body);color:var(--tinte);background:var(--eis);border:1px solid var(--tinte-hell);border-radius:2px;padding:8px 12px}
 select{min-width:200px;max-width:100%}
 select.wide{min-width:min(340px,100%)}
 input.num{width:130px;font-variant-numeric:tabular-nums}
 input.num[aria-invalid="true"]{border-color:var(--rot);border-width:2px}
 .btn{cursor:pointer;font-weight:500}
-.btn:hover{border-color:var(--blau)}
+.btn:hover{border-color:var(--blau);color:var(--blau)}
 .err{color:var(--rot);font-size:13px;font-weight:500;margin:-6px 0 12px;min-height:0}
 .err:empty{margin:0}
 
-/* Kürzel-Plakette */
-.plq{display:inline-block;width:3.2em;padding:2px 0;border-radius:4px;background:var(--flaeche);border:1px solid var(--linie);font:700 15px/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;text-align:center;color:var(--text);vertical-align:middle}
-.frame .plq,.tk-card .plq{background:var(--nacht);border-color:var(--r-linie);color:inherit}
+/* Kürzel-Plakette: Tinte, Schrift Eis; in der Tabelle als Schaltfläche zum Hervorheben */
+.plq{display:inline-block;width:3.2em;padding:2px 0;border-radius:2px;background:var(--tinte);border:1px solid var(--tinte);font:500 14px/1.25 var(--body);letter-spacing:.02em;text-align:center;color:var(--eis);vertical-align:middle}
+button.plq{min-height:28px;cursor:pointer;font-family:var(--body)}
+button.plq:hover,button.plq[aria-pressed="true"]{background:var(--blau);border-color:var(--blau)}
 
-/* Teamzeile */
-.teamrow{list-style:none;margin:0 0 18px;padding:10px 0;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--linie)}
-.teamrow a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:var(--text)}
-.teamrow a .plq{font-size:16px}
-.teamrow a:hover .plq{border-color:var(--gold)}
+/* Teamzeile (Startseite, unter Tabelle und Spieltag) */
+.teamrow{list-style:none;margin:30px 0 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--linie)}
+.teamrow a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:var(--tinte)}
+.teamrow a .plq{font-size:15px}
+.teamrow a:hover .plq{background:var(--blau);border-color:var(--blau)}
 
-/* Kennzahl-Kacheln */
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:12px 0 6px}
+/* Kennzahlen (Monte-Carlo): Werte nebeneinander, getrennt durch Linien, keine Kacheln */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 24px;margin:12px 0 6px;border-top:1px solid var(--tinte)}
 .kpis4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{background:var(--flaeche);border:1px solid var(--linie);border-radius:4px;padding:12px 14px;min-width:0}
-.kpi .v{font:600 40px/1.05 var(--display);color:var(--text)}
-.kpi .v.sm{font-size:28px}
-.kpi .t{font-weight:600;margin-top:4px}
-.kpi .s{font-size:13px;color:var(--text-2);margin-top:2px}
-.kpi .x{font-size:13px;color:var(--text-2);margin-top:6px;border-top:1px solid var(--linie);padding-top:6px}
-@media (max-width:599px){.kpis4,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:32px}}
+.kpi{padding:12px 0;border-bottom:1px solid var(--linie);min-width:0}
+.kpi .v{font:500 34px/1.05 var(--body);color:var(--tinte)}
+.kpi .v.sm{font-size:24px}
+.kpi .t{font-weight:500;margin-top:4px}
+.kpi .s{font-size:13px;color:var(--tinte-hell);margin-top:2px}
+.kpi .x{font-size:13px;color:var(--tinte-hell);margin-top:6px;border-top:1px solid var(--linie);padding-top:6px}
+@media (max-width:599px){.kpis4,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v{font-size:28px}}
 
-/* Startseite */
-.start-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:8px 36px;align-items:start}
+/* Startseite: Satz zur Saison, Tabelle (2/3) neben „Letzter Spieltag“ (1/3) */
+.start-sentence{font:400 clamp(19px,2.1vw,23px)/1.4 var(--body);color:var(--tinte);max-width:58ch;margin:12px 0 6px}
+.start-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:8px 44px;align-items:start}
 .start-grid .block{margin-top:18px}
-@media (max-width:719px){.start-grid{grid-template-columns:1fr}}
-.more{margin:10px 0 0;font-weight:600}
-.derby{margin-top:18px;padding-top:12px;border-top:1px solid var(--linie)}
-.derby a{display:inline-flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap;font-weight:600;color:var(--text);text-decoration:none}
+@media (max-width:719px){.start-grid{grid-template-columns:1fr}.mt-team{display:none}}
+.mark::before{content:"";display:inline-block;width:4px;height:.78em;background:var(--rot);margin-right:10px;vertical-align:-.02em}
+.more{margin:10px 0 0;font-weight:500}
+.derby{margin:10px 0 0}
+.derby a{display:inline-flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap;font-weight:500;color:var(--tinte);text-decoration:none}
 .derby a:hover .derby-t{text-decoration:underline}
-.derby-t{font:700 18px var(--display);color:var(--text)}
+.derby-t{font:500 16px var(--body);color:var(--tinte)}
 
 /* Spielzeile */
 .gmlist{list-style:none;margin:0 0 6px;padding:0}
-.gmday{font-family:var(--body);font-size:16px;font-weight:600;margin:16px 0 6px;color:var(--text-2)}
-.gm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"h s a" "m m m";gap:2px 14px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--linie)}
+.gmday{font:500 15px var(--body);margin:16px 0 6px;color:var(--tinte-hell)}
+.gm{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"h s a" "m m m";gap:2px 14px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--linie)}
+.gm.hl{background:var(--hl)}
+.gm.hl::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--torraum)}
 .gm-h{grid-area:h;display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0}
 .gm-a{grid-area:a;display:flex;gap:8px;align-items:center;min-width:0}
-.gm-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2)}
-.gm .win .gm-name{color:var(--text);font-weight:600}
-.gm-s{grid-area:s;font:600 22px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text-2)}
-.gm-s b{color:var(--text);font-weight:700}
-.gm-m{grid-area:m;text-align:center;font-size:13px;color:var(--text-2)}
-.gm-out{font-weight:600}
-.gm-out.pos{color:var(--gruen)}.gm-out.neg{color:var(--rot)}
+.gm-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tinte-hell)}
+.gm .win .gm-name{color:var(--tinte);font-weight:500}
+.gm-s{grid-area:s;font:800 26px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--tinte-hell)}
+.gm-s b{color:var(--tinte);font-weight:800}
+.gm-m{grid-area:m;text-align:center;font-size:13px;color:var(--tinte-hell)}
+.gm-out{font-weight:500}
+.side .gm-name{display:none}
+.gm-out.pos{color:var(--tinte)}.gm-out.neg{color:var(--tinte-hell);font-weight:400}
 @media (max-width:599px){.gm-name{display:none}}
 
-/* Tabellen */
-.tblwrap{overflow-x:auto;border:1px solid var(--linie);border-radius:4px;max-width:100%}
-.tblwrap.sticky{overflow:visible}
+/* Tabellen: direkt auf dem Eis, Zeilen mit 1-px-Linien */
+.tblwrap{overflow-x:auto;max-width:100%}
 table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--linie);white-space:nowrap}
-thead th{background:var(--flaeche);font-weight:600;font-size:13px;color:var(--text-2)}
-.sticky thead th{position:sticky;top:48px;z-index:2}
+thead th{background:var(--eis);font-weight:500;font-size:13px;color:var(--tinte-hell);border-bottom:1px solid var(--tinte)}
 th.l,td.l{text-align:left}
 th.c,td.c{text-align:center}
-tbody tr:hover{background:var(--flaeche)}
-td.pts{font-weight:700}
-td.pos,.pos{color:var(--gruen)}
+tbody tr:hover{background:var(--hover)}
+td.pts{font-weight:500}
+td.pos,.pos{color:var(--tinte)}
 td.neg,.neg{color:var(--rot)}
-.ok{color:var(--gruen);font-weight:600}.bad{color:var(--rot);font-weight:600}
-tr.cut td{border-bottom:2px solid var(--text-2)}
-.sortnote{font-size:13px;color:var(--text-2);margin:8px 0 6px}
-.legend{font-size:13px;color:var(--text-2);margin:8px 0 4px}
+.ok{color:var(--tinte);font-weight:500}.bad{color:var(--rot);font-weight:500}
+.standings td.team{white-space:nowrap}
+/* Spalten # und Kürzel: deckender Grund, damit sie beim waagrechten Scrollen stehen bleiben können */
+.standings th:nth-child(-n+2),.standings td:nth-child(-n+2){position:relative;z-index:0;background:var(--eis)}
+.standings th:first-child,.standings td:first-child{width:40px;min-width:40px}
+/* Zeile unter dem Mauszeiger: auch die stehenden Spalten tönen (Überlagerung), hervorgehobene Zeilen behalten ihre Farbe */
+.standings tbody tr:not(.hl):hover td:nth-child(-n+2)::before{content:"";position:absolute;top:0;bottom:0;left:0;right:0;z-index:-1;background:var(--hover)}
+.standings tbody tr.hl:hover{background:transparent}
+/* Hervorhebung des gewählten Teams: Torraum zu 35 %, links ein 4-px-Balken in vollem Torraum */
+.standings tr.hl td{background:var(--hl)}
+.standings tr.hl td:nth-child(-n+2){background:var(--eis)}
+.standings tr.hl td:nth-child(-n+2)::before{content:"";position:absolute;top:0;bottom:0;left:0;right:0;z-index:-1;background:var(--hl)}
+.standings tr.hl td:first-child::before{border-left:4px solid var(--torraum)}
+/* Tabellengrenzen nach dem Modus der Saison: 4-px-Linie in Blau, Beschriftung über der Linie */
+.standings tr.cut td{border-bottom:4px solid var(--blau);padding-bottom:24px;vertical-align:top}
+.standings tr.cut td:first-child{z-index:2}
+.standings tr.cut td[data-zone]::after{content:attr(data-zone);position:absolute;left:10px;bottom:5px;font:400 11px/1 var(--body);color:var(--blau);white-space:nowrap;pointer-events:none}
+@media (min-width:1024px){
+  .tblwrap.sticky{overflow:visible}
+  .sticky thead th{position:sticky;top:49px;z-index:3}
+}
+@media (max-width:1023px){
+  .standings th:nth-child(-n+2),.standings td:nth-child(-n+2){position:sticky;z-index:1}
+  .standings th:first-child,.standings td:first-child{left:0}
+  .standings th:nth-child(2),.standings td:nth-child(2){left:40px}
+  .standings tr.cut td:first-child{z-index:2}
+}
+@media (max-width:599px){th,td{padding:7px 8px}.standings tr.cut td[data-zone]::after{left:8px}}
+.mini table{font-size:15px}
+.mini th,.mini td{padding:6px 8px}
+.sortnote{font-size:13px;color:var(--tinte-hell);margin:8px 0 6px}
+.legend{font-size:13px;color:var(--tinte-hell);margin:8px 0 4px}
 .legend:empty{display:none}
-.tblmeta{margin:6px 0 0;font-size:13px;color:var(--text-2)}
+.tblmeta{margin:6px 0 0;font-size:13px;color:var(--tinte-hell)}
 .tblmeta:empty,.viewnote:empty{display:none}
 .viewnote{margin:8px 0 4px}
 .segwrap{display:flex;flex-direction:column;gap:5px}
-.seglabel{font-size:13px;font-weight:500;color:var(--text-2)}
-.seg{display:inline-flex;flex-wrap:nowrap;background:var(--flaeche);border-radius:4px;box-shadow:inset 0 0 0 1px var(--linie)}
-.seg [role="radio"]{min-height:44px;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--text-2);font:500 16px var(--body);cursor:pointer;white-space:nowrap}
+.seglabel{font-size:13px;font-weight:500;color:var(--tinte-hell)}
+.seg{display:inline-flex;flex-wrap:nowrap;border:1px solid var(--tinte-hell);border-radius:2px}
+.seg [role="radio"]{min-height:42px;padding:0 14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--tinte-hell);font:400 16px var(--body);cursor:pointer;white-space:nowrap}
 .seg [role="radio"]+[role="radio"]{border-left:1px solid var(--linie)}
-.seg [role="radio"]:hover{color:var(--text)}
-.seg [role="radio"][aria-checked="true"]{color:var(--text);font-weight:700;border-bottom-color:var(--gold)}
+.seg [role="radio"]:hover{color:var(--tinte)}
+.seg [role="radio"][aria-checked="true"]{color:var(--tinte);font-weight:500;border-bottom-color:var(--blau)}
 .seg [role="radio"]:focus-visible{outline-offset:-3px}
-.standings td.team{white-space:normal;min-width:12ch}
-.mini table{font-size:15px}
-.mini th,.mini td{padding:6px 8px}
-@media (max-width:1023px){.c-lg{display:none}}
-@media (max-width:719px){.sticky thead th{top:53px}}
-@media (max-width:599px){.c-md{display:none}th,td{padding:7px 6px}}
-.otmark{color:var(--gold);font-weight:600}
+.otmark{color:var(--tinte);font-weight:500}
 abbr[title]{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
 .gamestbl td.tm{white-space:normal}
 .gamestbl .tn{margin-left:6px}
 @media (max-width:599px){.gamestbl .tn{display:none}}
-.count{font-size:13px;color:var(--text-2);margin:6px 0 8px}
-.banner{display:flex;align-items:center;gap:12px;border:1px solid var(--linie);border-left:4px solid var(--gold);background:var(--flaeche);border-radius:4px;padding:10px 14px;margin:0 0 10px}
+.count{font-size:13px;color:var(--tinte-hell);margin:6px 0 8px}
+.banner{display:flex;align-items:center;gap:12px;border-left:3px solid var(--blau);padding:4px 0 4px 14px;margin:0 0 10px}
 .banner .cup{font-size:24px}
-.banner b{font:700 22px var(--display)}
+.banner b{font:500 20px var(--body)}
 
 /* Filter-Etiketten */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 8px}
 .filters:empty{display:none}
-.tag{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px 4px 10px;border:1px solid var(--blau);border-radius:4px;background:var(--flaeche);color:var(--text);font:500 15px var(--body)}
-.tag button{min-width:32px;min-height:32px;border:0;background:none;color:var(--text);font-size:18px;cursor:pointer;border-radius:4px}
-.linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--blau);font:600 15px var(--body);text-decoration:underline;cursor:pointer}
-.empty{padding:16px;border:1px dashed var(--linie);border-radius:4px;margin:8px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 6px 4px 10px;border:1px solid var(--blau);border-radius:2px;background:transparent;color:var(--tinte);font:500 15px var(--body)}
+.tag button{min-width:32px;min-height:32px;border:0;background:none;color:var(--tinte);font-size:18px;cursor:pointer;border-radius:2px}
+.linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--blau);font:500 15px var(--body);text-decoration:underline;cursor:pointer}
+.empty{padding:16px 0 16px 14px;border-left:3px solid var(--tinte-hell);margin:8px 0}
 
 /* Registerkarten */
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linie);margin:0 0 18px;overflow-x:auto}
-.tabs [role="tab"]{min-height:46px;padding:0 16px;background:none;border:0;border-bottom:3px solid transparent;color:var(--text-2);font:600 18px var(--display);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
-.tabs [role="tab"][aria-selected="true"]{color:var(--text);border-bottom-color:var(--gold)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--tinte);margin:0 0 18px;overflow-x:auto}
+.tabs [role="tab"]{min-height:46px;padding:0 16px;background:none;border:0;border-bottom:3px solid transparent;color:var(--tinte-hell);font:500 16px var(--body);cursor:pointer;white-space:nowrap}
+.tabs [role="tab"]:first-child{padding-left:0}
+.tabs [role="tab"][aria-selected="true"]{color:var(--tinte);border-bottom-color:var(--blau)}
 .subpage:focus{outline:none}
 .subpage:focus-visible{outline:3px solid var(--blau)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-.chip{min-height:40px;background:var(--flaeche);border:1px solid var(--linie);color:var(--text);border-radius:4px;padding:6px 10px;font:500 14px var(--body);cursor:pointer}
-.chip:hover{border-color:var(--blau)}
-.chips-t{font-size:13px;color:var(--text-2);width:100%}
-.chips-r{font-size:13px;font-weight:600;color:var(--text-2);margin-left:6px}
+.chip{min-height:40px;background:transparent;border:1px solid var(--tinte-hell);color:var(--tinte);border-radius:2px;padding:6px 10px;font:400 14px var(--body);cursor:pointer}
+.chip:hover{border-color:var(--blau);color:var(--blau)}
+.chips-t{font-size:13px;color:var(--tinte-hell);width:100%}
+.chips-r{font-size:13px;font-weight:500;color:var(--tinte-hell);margin-left:6px}
 .rules{max-width:80ch;padding-left:20px}
 .rules li{margin:6px 0}
 
 /* Diagramme */
 figure{margin:18px 0;min-width:0}
 figcaption h3{margin:0 0 4px}
-figcaption p{font-size:13px;color:var(--text-2);margin:0 0 8px;max-width:80ch}
-.disclaimer{font-size:13px;font-weight:600;color:var(--text-2);margin:10px 0 0}
-details.treebox{border:1px solid var(--linie);border-radius:4px;margin:8px 0}
-details.treebox summary{min-height:44px;display:flex;align-items:center;padding:0 12px;cursor:pointer;font-weight:600;color:var(--blau)}
+figcaption p{font-size:13px;color:var(--tinte-hell);margin:0 0 8px;max-width:80ch}
+.disclaimer{font-size:13px;font-weight:500;color:var(--tinte-hell);margin:10px 0 0}
+details.treebox{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);margin:8px 0}
+details.treebox summary{min-height:44px;display:flex;align-items:center;padding:0;cursor:pointer;font-weight:500;color:var(--blau)}
 .tree{overflow-x:auto;max-width:100%;padding:4px}
-.tree svg{display:block}
+.tree svg{display:block;font-family:var(--body)}
 .tree .ea{stroke:var(--team-a)}
-.tree .eb{stroke:var(--team-b)}
-.tree .el{fill:var(--text-2);font-size:11px}
-.tree .nd{fill:var(--grund);stroke:var(--linie)}
-.tree .nd.ta{fill:var(--grund);stroke:var(--team-a);stroke-width:2}
-.tree .nd.tb{fill:var(--grund);stroke:var(--team-b);stroke-width:2}
-.tree .nt{fill:var(--text);font-size:12px;font-weight:600}
-.tree .np{fill:var(--text-2);font-size:10.5px}
-.tree .hd{fill:var(--text-2);font-size:12px}
+.tree .eb{stroke:var(--team-b);stroke-dasharray:5 3}
+.tree .el{fill:var(--tinte-hell);font-size:11px}
+.tree .nd{fill:var(--eis);stroke:var(--tinte-hell)}
+.tree .nd.ta{fill:var(--eis);stroke:var(--team-a);stroke-width:2}
+.tree .nd.tb{fill:var(--eis);stroke:var(--team-b);stroke-width:2;stroke-dasharray:4 2}
+.tree .nt{fill:var(--tinte);font-size:12px;font-weight:500}
+.tree .np{fill:var(--tinte-hell);font-size:10.5px}
+.tree .hd{fill:var(--tinte-hell);font-size:12px}
 .seriesbar{display:none;margin:12px 0}
 .seriesbar .sb{display:flex;height:14px;gap:2px}
-.seriesbar .sa{background:var(--team-a);border-radius:4px 0 0 4px}
-.seriesbar .sbb{background:var(--team-b);border-radius:0 4px 4px 0}
-.seriesbar .sl{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;font-weight:600}
+.seriesbar .sa{background:var(--team-a);border-radius:2px 0 0 2px}
+.seriesbar .sbb{background:var(--team-b);border-radius:0 2px 2px 0}
+.seriesbar .sl{display:flex;justify-content:space-between;font-size:13px;margin-top:4px;font-weight:500}
 @media (max-width:599px){.seriesbar{display:block}}
 .swatch{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
 .sw-a{background:var(--team-a)}.sw-b{background:var(--team-b)}
@@ -268,20 +284,20 @@ details.treebox summary{min-height:44px;display:flex;align-items:center;padding:
 @media (max-width:1023px){.poi-grid{grid-template-columns:minmax(0,1fr)}}
 .matrix{font-size:13px}
 .matrix th,.matrix td{padding:6px 4px;text-align:center;min-width:44px}
-.matrix thead tr:first-child th{background:none;color:var(--text);font-size:13px}
-.matrix tbody th{background:var(--flaeche);color:var(--text-2);font-weight:600}
+.matrix thead tr:first-child th{background:none;color:var(--tinte);font-size:13px}
+.matrix tbody th{background:transparent;color:var(--tinte-hell);font-weight:500}
 .matrix td.q1{background:var(--m1);color:var(--mt1)}.matrix td.q2{background:var(--m2);color:var(--mt2)}
 .matrix td.q3{background:var(--m3);color:var(--mt3)}.matrix td.q4{background:var(--m4);color:var(--mt4)}
 .matrix td.q5{background:var(--m5);color:var(--mt5)}.matrix td.q6{background:var(--m6);color:var(--mt6)}
-.matrix td{color:var(--text-2)}
+.matrix td{color:var(--tinte-hell)}
 .bars{margin:4px 0}
 .bar{margin:0 0 14px}
 .bar .bl{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:4px}
 .bar .bl b{font-variant-numeric:tabular-nums}
-.bar .bt{height:12px;background:var(--flaeche);border-radius:0 4px 4px 0}
-.bar .bf{height:12px;border-radius:0 4px 4px 0}
+.bar .bt{height:12px;background:var(--hover);border-radius:0 2px 2px 0}
+.bar .bf{height:12px;border-radius:0 2px 2px 0}
 .bar .ba{background:var(--team-a)}.bar .bn{background:var(--neutral)}.bar .bb{background:var(--team-b)}
-.scale{display:flex;gap:2px;align-items:center;font-size:13px;color:var(--text-2);margin:6px 0;flex-wrap:wrap}
+.scale{display:flex;gap:2px;align-items:center;font-size:13px;color:var(--tinte-hell);margin:6px 0;flex-wrap:wrap}
 .scale i{display:inline-block;width:22px;height:12px}
 .step{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;margin:16px 0;max-width:80ch}
 .step .ico{font-size:22px;line-height:1.3;grid-row:span 2}
@@ -289,23 +305,23 @@ details.treebox summary{min-height:44px;display:flex;align-items:center;padding:
 .step p{margin:0}
 
 /* Links und Wer bin ich */
-.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.linkcard{border:1px solid var(--linie);border-radius:4px;padding:12px 14px;background:var(--grund)}
-.linkcard a{font-weight:600}
+.linkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px}
+.linkcard{border-top:1px solid var(--linie);padding:12px 0 14px}
+.linkcard a{font-weight:500}
 .linkcard .lc-h{display:flex;gap:10px;align-items:center}
-.linkcard p{margin:6px 0 0;font-size:15px;color:var(--text-2)}
+.linkcard p{margin:6px 0 0;font-size:15px;color:var(--tinte-hell)}
 .profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-top:6px}
 @media (max-width:599px){.profile{grid-template-columns:1fr}}
-.avatar{width:96px;height:96px;border-radius:4px;background:var(--nacht);color:var(--gold-rahmen);display:grid;place-items:center;font:700 40px var(--display);border-bottom:4px solid var(--gold-rahmen)}
+.avatar{width:96px;height:96px;border-radius:2px;background:var(--tinte);color:var(--eis);display:grid;place-items:center;font:500 36px var(--body)}
 ul.clog{padding-left:20px;max-width:90ch}
 ul.clog li{margin:6px 0}
 
 /* Fußzeile */
-.foot{background:var(--nacht);color:var(--r-text-2);font-size:13px;border-top:3px solid var(--gold-rahmen)}
+.foot{background:var(--eis);color:var(--tinte-hell);font-size:13px;border-top:1px solid var(--tinte)}
 .foot-wrap{padding-top:18px;padding-bottom:26px}
 .foot p{margin:0 0 6px}
-.foot b{color:var(--r-text);font-weight:600}
-.foot a{color:var(--r-blau)}
+.foot b{color:var(--tinte);font-weight:500}
+.foot a{color:var(--blau)}
 
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
@@ -350,26 +366,26 @@ ul.clog li{margin:6px 0}
 
 <!-- ===== START ===== -->
 <section class="page" id="page-start" aria-labelledby="startTitle">
-  <ul class="teamrow" id="teamRow" aria-label="Aktive Teams. Ein Klick zeigt alle Spiele des Teams."></ul>
   <div class="page-head">
     <h1 id="startTitle" tabindex="-1">Saison</h1>
+    <p class="start-sentence" id="startSentence"></p>
     <p class="lede" id="startSub"></p>
   </div>
   <div id="startNote"></div>
-  <div class="kpis kpis4" id="startKpis"></div>
   <div class="start-grid">
-    <section class="block" aria-labelledby="hLast">
-      <h2 id="hLast">Letzter Spieltag</h2>
-      <div id="lastDay"></div>
-      <p class="more"><a href="#spiele">Alle Spiele →</a></p>
-    </section>
-    <aside class="block side" aria-labelledby="hMini">
+    <section class="block" aria-labelledby="hMini">
       <h2 id="hMini">Tabelle</h2>
       <div id="miniTable"></div>
       <p class="more"><a href="#tabelle">Ganze Tabelle →</a></p>
-      <p class="derby"><a href="#statistiken/h2h?a=KAC&amp;b=VSV"><span class="derby-t">Kärntner Derby</span> <span class="plq" title="EC KAC">KAC</span> gegen <span class="plq" title="EC iDM Wärmepumpen VSV">VSV</span></a></p>
+    </section>
+    <aside class="block side" aria-labelledby="hLast">
+      <h2 id="hLast" class="mark">Letzter Spieltag</h2>
+      <div id="lastDay"></div>
+      <p class="more"><a href="#spiele">Alle Spiele →</a></p>
     </aside>
   </div>
+  <ul class="teamrow" id="teamRow" aria-label="Aktive Teams. Ein Klick zeigt alle Spiele des Teams."></ul>
+  <p class="derby"><a href="#statistiken/h2h?a=KAC&amp;b=VSV"><span class="derby-t">Kärntner Derby</span> <span class="plq" title="EC KAC">KAC</span> gegen <span class="plq" title="EC iDM Wärmepumpen VSV">VSV</span></a></p>
 </section>
 
 <!-- ===== TABELLE ===== -->
@@ -524,6 +540,7 @@ ul.clog li{margin:6px 0}
     <p class="lead">Ich schreibe selbst keine Zeile Code. In einem ausführlichen Prompt beschreibe ich, was die Seite können soll: Datenquellen, Rechenregeln, Punktevergabe, Prüfsummen und Layout. Claude setzt das um, ich prüfe die Ergebnisse gegen die Excel-Datei. Mich reizt daran, dass aus Fachwissen und einer genauen Beschreibung ein Werkzeug entsteht, das funktioniert. Wo die KI danebenliegt, schreibe ich das dazu.</p>
     <h3>Änderungen zur Vorversion</h3>
     <ul class="clog">
+      <li><b>14. Dezember 2026:</b> Datenstand auf 13.12.2026 aktualisiert: fünf weitere Spiele der Saison ICE 26/27 ergänzt, OLL–PIV 4:3 und G99–RBS 2:3 nach Verlängerung (12.12.) sowie VSV–PIV 6:3, KAC–EHL 3:4 nach Verlängerung und HCB–HCP 5:3 (13.12.). Damit sind 199 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 199 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 12. Dezember. Neu ist auf der Seite „Tabelle“ die Auswahl Gesamt, Heim und Auswärts. Die Heimtabelle zählt nur die Heimspiele jedes Teams, die Auswärtstabelle nur die Auswärtsspiele, mit derselben Punktevergabe und Sortierung. In allen 29 Saisonen ergeben Heim und Auswärts zusammen in jeder Spalte genau die Gesamttabelle, und die Gesamttabellen selbst sind gleich geblieben. Die Ansicht steht in der Adresse und gilt auch für den CSV-Download.</li>
       <li><b>12. Dezember 2026:</b> Datenstand auf 11.12.2026 aktualisiert: drei weitere Spiele der Saison ICE 26/27 ergänzt, RBS–OLL 3:1 (10.12.) und VIC–EHL 3:2 (11.12.) aus der 30. Runde sowie das Nachtragsspiel HCP–KAC 2:0 aus der 16. Runde (11.12.). Damit sind 194 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 194 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 10. Dezember. Aussehen und Rechenlogik bleiben gleich.</li>
       <li><b>10. Dezember 2026 (2. Update):</b> Die Seite hat ein neues Aussehen nach dem Vorbild großer Eishockey-Ligen. Ganz oben steht jetzt überall eine Ergebnisleiste mit den Spielen der letzten drei Spieltermine. Ein Klick auf ein Spiel öffnet Head-to-Head für die beiden Teams. Die dunkle Navigation bleibt beim Scrollen sichtbar, auf dem Handy öffnet sie sich über „Menü“. Neu ist die Startseite mit dem letzten Spieltag, der Tabelle, vier Kennzahlen der laufenden Saison (Spiele, Tore pro Spiel, Verlängerung, Heimsiege) und einem Link zum Kärntner Derby. Der Inhalt ist hell oder dunkel, je nach Einstellung des Geräts, und jede Seite und Auswahl hat eine eigene Adresse zum Teilen. Daten, Rechenlogik und Pflichttexte sind gleich geblieben: Die Tabellen aller 29 Saisonen, Head-to-Head für 636 Paarungen und der Binomialbaum für 182 Paarungen ergeben auf der alten und der neuen Seite dieselben Zahlen.</li>
       <li><b>10. Dezember 2026:</b> Datenstand unverändert (06.12.2026, 191 Spiele des Grunddurchgangs ICE 26/27), seit dem 06.12.2026 wurde nicht gespielt. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 191 Spiele und die Tabelle ICE 26/27 stimmen mit den offiziellen Daten überein, alle anderen Saisonen sind unverändert zum Abgleich vom 07. Dezember. Vier Punkte sind an den überarbeiteten Prompt angepasst. Die Monte-Carlo-Simulation zählt jetzt „Über 5,5 Tore“ statt „Über 2,5 Tore“, denn in ICE 26/27 fallen bisher im Schnitt 6,4 Tore pro Spiel (1.213 Tore in 191 Spielen). Unter der Poisson-Matrix steht jetzt die Summe aller Zellen als Test (100,0 %). Bei „Historische Spiele“ bleibt die Spalte „in Verlängerung“ leer, wenn das Spiel in der regulären Spielzeit entschieden wurde. Im Binomialbaum steht unter der Tabelle jetzt, wie P[w] und P[l] berechnet werden. Die Rechnung selbst ist gleich geblieben. Sonst sind Layout und Rechenlogik unverändert.</li>
@@ -860,6 +877,55 @@ const OUT_CODE = {W: 'W', OTW: 'OTW', T: 'U', OTL: 'OTL', L: 'L'};
 const DISCLAIMER = '<p class="disclaimer">Modellrechnung zur Erklärung, keine Wettempfehlung.</p>';
 const kpi = (v, t, s, cls = '') => `<div class="kpi"><div class="v${cls}">${v}</div> <div class="t">${t}</div>${s ? ` <div class="s">${s}</div>` : ''}</div>`;
 const slug = s => s.toLowerCase().replace(/[\s/]+/g, '-');
+// ---------- v7 (16.12.2026): Linien nach dem Modus der Saison, Satz zur Saison, Team hervorheben ----------
+// Modus nur mit Liga-Quelle (Recherche 16.12.2026). Saisonen ohne Eintrag bekommen keine Linie.
+const MODUS = {
+  'ICE 24/25': {zonen: [[6, 'Viertelfinale'], [10, 'Pre-Playoffs']], quelle: 'Liga-Meldung vom 18.09.2024',
+    url: 'https://newsroom.ice.hockey/news-welcome-to-the-home-of-heroes-win2day-ice-hockey-league-startet-in-jubilaeumssaison?id=205359&menueid=10941&l=deutsch'},
+  'ICE 25/26': {zonen: [[6, 'Viertelfinale'], [10, 'Pre-Playoffs']], quelle: 'Liga-Meldung vom 24.07.2025',
+    url: 'https://newsroom.ice.hockey/news-spielplan-der-win2day-ice-hockey-league-saison-202526?id=220681&menueid=10941&l=deutsch'},
+  'ICE 26/27': {zonen: [[6, 'Viertelfinale'], [10, 'Pre-Playoffs']], quelle: 'Modus Saison 2026/27',
+    url: 'https://www.ice.hockey/liga/modus'}
+};
+// Grenzzeilen: Index der Zeile (0-basiert) -> Beschriftung; leer ohne Modus oder bei weniger Teams als dem letzten Zonenplatz
+function zoneCuts(s, n){
+  const m = MODUS[SEASONS[s]], cuts = new Map();
+  if (!m || n < m.zonen[m.zonen.length - 1][0]) return cuts;
+  m.zonen.forEach(([p, label]) => cuts.set(p - 1, label));
+  return cuts;
+}
+function zoneLegend(s, n){
+  if (!zoneCuts(s, n).size) return '';
+  let a = 1;
+  return MODUS[SEASONS[s]].zonen.map(([p, label]) => { const t = `${a}–${p} ${label}`; a = p + 1; return t; }).join(' · ');
+}
+function zoneNote(s){
+  const m = MODUS[SEASONS[s]];
+  return ` Die blauen Linien markieren die Playoff-Plätze nach dem Modus der Saison laut ice.hockey (<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.quelle)}</a>).`;
+}
+// Die Saison in einem Satz (ersetzt die vier Kennzahl-Kacheln, gleiche Werte wie startKpis)
+const ORD = ['', '', 'zweite', 'dritte', 'vierte', 'fünfte', 'sechste', 'siebte', 'achte', 'neunte', 'zehnte'];
+function seasonSentence(k){
+  if (!k.n) return '';
+  const pOT = f1(k.otShare * 100) + '\u00a0%', nth = k.otShare > 0 ? Math.round(1 / k.otShare) : 0;
+  const ot = k.otShare === 0 ? 'keines ging bisher in die Verlängerung'
+    : (k.otShare <= 0.5 && nth >= 2 && nth <= 10) ? `etwa jedes ${ORD[nth]} Spiel geht in die Verlängerung (${pOT})`
+    : `${pOT} gehen in die Verlängerung`;
+  return `${k.n === 1 ? 'Ein Spiel' : fmtInt(k.n) + ' Spiele'}, ${f1(k.gpg)} Tore pro Spiel, ${ot}, und die Heimmannschaft gewinnt in ${f1(k.homeShare * 100)}\u00a0% der Fälle.`;
+}
+// Team hervorheben: Kürzel in den Tabellen sind Schaltflächen; gilt für alle Tabellen und „Letzter Spieltag“
+const plaqueBtn = c => `<button type="button" class="plq" data-hl="${esc(c)}" aria-pressed="false" aria-label="${esc(c)} (${esc(tn(c))}) hervorheben" title="${esc(tn(c))}">${esc(c)}</button>`;
+let hlTeam = '';
+function applyHL(){
+  document.querySelectorAll('tr[data-team]').forEach(tr => tr.classList.toggle('hl', !!hlTeam && tr.dataset.team === hlTeam));
+  document.querySelectorAll('button.plq[data-hl]').forEach(b => b.setAttribute('aria-pressed', hlTeam && b.dataset.hl === hlTeam ? 'true' : 'false'));
+  document.querySelectorAll('#lastDay .gm[data-teams]').forEach(li => li.classList.toggle('hl', !!hlTeam && li.dataset.teams.split(' ').includes(hlTeam)));
+}
+function toggleHL(c){ hlTeam = hlTeam === c ? '' : c; applyHL(); }
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('button.plq[data-hl]');
+  if (b) toggleHL(b.dataset.hl);
+});
 
 // Spielzeile: Heim links, Ergebnis Mitte, Gast rechts; Sieger fett; darunter Runde und „n. V.“
 function gameRow(g, o = {}){
@@ -867,7 +933,7 @@ function gameRow(g, o = {}){
   const meta = [o.season ? esc(SEASONS[g.s]) : '', roundLabel(g), g.ot && rH !== 'T' ? 'n. V.' : '', rH === 'T' ? 'unentschieden' : ''].filter(Boolean).join(' · ');
   let out = '';
   if (o.A){ const r = res(g, o.A); out = ` · <span class="gm-out ${r === 'W' || r === 'OTW' ? 'pos' : r === 'T' ? '' : 'neg'}">${OUT_CODE[r]} · ${OUT_LAB[r]}</span>`; }
-  return `<li class="gm"><span class="gm-h${wH ? ' win' : ''}"><span class="gm-name">${esc(tn(g.h))}</span>${plaque(g.h)}</span>` +
+  return `<li class="gm" data-teams="${g.h} ${g.a}"><span class="gm-h${wH ? ' win' : ''}"><span class="gm-name">${esc(tn(g.h))}</span>${plaque(g.h)}</span>` +
     `<span class="gm-s">${wH ? `<b>${g.gh}</b>` : g.gh} : ${wA ? `<b>${g.ga}</b>` : g.ga}</span>` +
     `<span class="gm-a${wA ? ' win' : ''}">${plaque(g.a)}<span class="gm-name">${esc(tn(g.a))}</span></span>` +
     `<span class="gm-m">${meta}${out}</span></li>`;
@@ -1004,6 +1070,10 @@ function route(initial){
     if (a.dataset.page === r.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   curPage = r.page;
+  // v7: keine Ergebnisleiste auf der Startseite; wird sie wieder sichtbar, steht das neueste Spiel im Blick
+  const tkSec = document.querySelector('.ticker'), tkWasHidden = tkSec.hidden;
+  tkSec.hidden = r.page === 'start';
+  if (tkWasHidden && !tkSec.hidden) tkToEnd();
   if (r.sub) showSub(r.sub, false);
   applyParams(r.page, r.sub, r.q);
   document.title = r.page === 'start' ? 'ICE Hockey Statistiken – Exilkärntner'
@@ -1073,7 +1143,7 @@ function tkToEnd(){ const el = document.getElementById('ticker'); if (el.scrollT
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(tkToEnd);
 window.addEventListener('load', tkToEnd);
 const tkTrack = document.getElementById('ticker');
-const tkScroll = dir => { const dx = dir * Math.max(160, tkTrack.clientWidth * 0.8); if (tkTrack.scrollBy) tkTrack.scrollBy({left: dx, behavior: 'smooth'}); else tkTrack.scrollLeft += dx; };
+const tkScroll = dir => { const dx = dir * Math.max(160, tkTrack.clientWidth * 0.8); if (tkTrack.scrollBy) tkTrack.scrollBy({left: dx, behavior: 'auto'}); else tkTrack.scrollLeft += dx; };
 document.getElementById('tkPrev').addEventListener('click', () => tkScroll(-1));
 document.getElementById('tkNext').addEventListener('click', () => tkScroll(1));
 tkTrack.addEventListener('keydown', ev => {
@@ -1095,12 +1165,12 @@ function startKpis(s){
   return {n, gpg: n ? goals / n : 0, otShare: n ? ot / n : 0, homeShare: n ? home / n : 0, last: n ? gd[n - 1].d : null};
 }
 function miniTable(s){
-  const st = standings(s), lines = s === CUR && st.length >= 10;
-  let h = '<div class="tblwrap mini"><table><thead><tr><th scope="col">#</th><th scope="col" class="l">Kürzel</th><th scope="col">GP</th><th scope="col"><abbr title="Tordifferenz">GD</abbr></th><th scope="col">PTS</th></tr></thead><tbody>';
+  const st = standings(s), cuts = zoneCuts(s, st.length);
+  let h = '<div class="tblwrap mini"><table class="standings"><thead><tr><th scope="col">#</th><th scope="col" class="l">Kürzel</th><th scope="col" class="l mt-team">Team</th><th scope="col">GP</th><th scope="col"><abbr title="Tordifferenz">GD</abbr></th><th scope="col">PTS</th></tr></thead><tbody>';
   st.forEach((r, i) => {
-    h += `<tr${lines && (i === 5 || i === 9) ? ' class="cut"' : ''}><td>${i + 1}</td><td class="l">${plaque(r.c)}</td><td>${r.GP}</td><td class="${r.GD > 0 ? 'pos' : r.GD < 0 ? 'neg' : ''}">${signed(r.GD)}</td><td class="pts">${r.PTS}</td></tr>`;
+    h += `<tr data-team="${r.c}"${cuts.has(i) ? ' class="cut"' : ''}><td${cuts.has(i) ? ` data-zone="${cuts.get(i)}"` : ''}>${i + 1}</td><td class="l">${plaqueBtn(r.c)}</td><td class="l team mt-team">${esc(tn(r.c))}</td><td>${r.GP}</td><td class="${r.GD > 0 ? 'pos' : r.GD < 0 ? 'neg' : ''}">${signed(r.GD)}</td><td class="pts">${r.PTS}</td></tr>`;
   });
-  return h + '</tbody></table></div>' + (lines ? '<p class="legend">1–6 Viertelfinale · 7–10 Pre-Playoffs</p>' : '');
+  return h + '</tbody></table></div>' + (cuts.size ? `<p class="legend">${zoneLegend(s, st.length)}</p>` : '');
 }
 function renderStart(){
   const started = GAMES.some(g => g.s === CUR), s = started ? CUR : CUR - 1;
@@ -1108,16 +1178,14 @@ function renderStart(){
   document.getElementById('startTitle').textContent = `Saison ${SEASONS[s]}`;
   document.getElementById('startSub').textContent = started ? `Grunddurchgang, ${stand}` : `Abschlusstabelle des Grunddurchgangs, ${stand}`;
   document.getElementById('startNote').innerHTML = started ? '' : `<div class="note">Die Saison ${esc(SEASONS[CUR])} hat noch nicht begonnen.</div>`;
-  const sub = `${scope}, ${stand}`;
-  document.getElementById('startKpis').innerHTML =
-    kpi(fmtInt(k.n), 'Spiele', sub) + kpi(f1(k.gpg), 'Tore pro Spiel', sub) +
-    kpi(f1(k.otShare * 100) + ' %', 'Verlängerung', sub) + kpi(f1(k.homeShare * 100) + ' %', 'Heimsiege', sub);
+  document.getElementById('startSentence').textContent = seasonSentence(k);
   const list = GAMES.filter(g => g.s === s), ds = [...new Set(list.map(g => g.d))].sort().slice(-2).reverse();
   document.getElementById('lastDay').innerHTML = ds.length
     ? gameGroups(ds.flatMap(d => list.filter(g => g.d === d)), 'h3', {})
     : '<p class="muted">Noch keine Spiele.</p>';
   document.getElementById('hMini').textContent = `Tabelle ${SEASONS[s]}`;
   document.getElementById('miniTable').innerHTML = miniTable(s);
+  applyHL();
 }
 document.getElementById('teamRow').innerHTML = ACTIVE.map(c => `<li><a href="#spiele?a=${c}" title="Alle Spiele von ${esc(tn(c))}">${plaque(c)}</a></li>`).join('');
 
@@ -1158,15 +1226,15 @@ function renderTable(){
     ? `<div class="banner"><span class="cup" aria-hidden="true">🏆</span><div><span class="muted small">Meister ${esc(SEASONS[s])}</span><br><b>${esc(tn(ch))}</b></div></div>`
     : (s === CUR ? `<div class="note">Die Saison ${esc(SEASONS[s])} läuft. Stand nach ${gdGames(s).length} Spielen des Grunddurchgangs.</div>`
       : `<div class="note">${esc(NO_CHAMP[SEASONS[s]] || 'Kein Meister-Banner: Die Finalserie dieser Saison ist in der Datenbasis nicht vollständig erfasst.')}</div>`);
-  const lines = tblView === 'gesamt' && s === CUR && st.length >= 10;
+  const cuts = tblView === 'gesamt' ? zoneCuts(s, st.length) : new Map(), lines = cuts.size > 0;
   const th = (t, cls = '') => `<th scope="col"${cls ? ` class="${cls}"` : ''}>${t}</th>`;
-  let h = '<thead><tr>' + th('#') + th('Kürzel', 'l') + th('Team', 'l c-md') + th('GP') + th('W') + th('L') + th('OTW', 'c-md') + th('OTL', 'c-md') +
-    (ties ? th('U', 'c-md') : '') + th('GF', 'c-lg') + th('GA', 'c-lg') + th('<abbr title="Tordifferenz">GD</abbr>') + th('PTS') + '</tr></thead><tbody>';
+  let h = '<thead><tr>' + th('#') + th('Kürzel', 'l') + th('Team', 'l') + th('GP') + th('W') + th('L') + th('OTW') + th('OTL') +
+    (ties ? th('U') : '') + th('GF') + th('GA') + th('<abbr title="Tordifferenz">GD</abbr>') + th('PTS') + '</tr></thead><tbody>';
   st.forEach((r,i) => {
-    h += `<tr${lines && (i === 5 || i === 9) ? ' class="cut"' : ''}><td>${i+1}</td><td class="l">${plaque(r.c)}</td><td class="l team c-md">${esc(tn(r.c))}</td><td>${r.GP}</td><td>${r.W}</td><td>${r.L}</td><td class="c-md">${r.OTW}</td><td class="c-md">${r.OTL}</td>${ties?`<td class="c-md">${r.T}</td>`:''}<td class="c-lg">${r.GF}</td><td class="c-lg">${r.GA}</td><td class="gd ${r.GD>0?'pos':r.GD<0?'neg':''}">${signed(r.GD)}</td><td class="pts">${r.PTS}</td></tr>`;
+    h += `<tr data-team="${r.c}"${cuts.has(i) ? ' class="cut"' : ''}><td${cuts.has(i) ? ` data-zone="${cuts.get(i)}"` : ''}>${i+1}</td><td class="l">${plaqueBtn(r.c)}</td><td class="l team">${esc(tn(r.c))}</td><td>${r.GP}</td><td>${r.W}</td><td>${r.L}</td><td>${r.OTW}</td><td>${r.OTL}</td>${ties?`<td>${r.T}</td>`:''}<td>${r.GF}</td><td>${r.GA}</td><td class="gd ${r.GD>0?'pos':r.GD<0?'neg':''}">${signed(r.GD)}</td><td class="pts">${r.PTS}</td></tr>`;
   });
   document.getElementById('tblStandings').innerHTML = h + '</tbody>';
-  document.getElementById('tblLegend').textContent = lines ? '1–6 Viertelfinale · 7–10 Pre-Playoffs' : '';
+  document.getElementById('tblLegend').textContent = lines ? zoneLegend(s, st.length) : '';
   document.getElementById('tableTitle').textContent = `Tabelle ${SEASONS[s]} – ${VIEW_NAME[tblView]}`;
   document.getElementById('tblMeta').textContent = `${st.length} Teams · ${fmtInt(gdGames(s).length)} Spiele im Grunddurchgang`;
   document.getElementById('tblViewNote').textContent = VIEW_NOTE[tblView] || '';
@@ -1176,7 +1244,8 @@ function renderTable(){
   });
   document.getElementById('tblLive').textContent = `${VIEW_LIVE[tblView]} ${SEASONS[s]}, ${st.length} Teams`;
   const sys = s >= IDX_3P ? 'Sieg 3 · OT-Sieg 2 · OT-Niederlage 1 · Niederlage 0' : 'Sieg 2 · OT-Sieg 2 · OT-Niederlage 1 · Niederlage 0';
-  document.getElementById('tblNote').innerHTML = `Nur Grunddurchgang (GD). Punktevergabe: ${sys}. Sortierung: Punkte, dann Tordifferenz, dann erzielte Tore.` + (ties ? ' U = Unentschieden (vor Einführung der Overtime 1999/2000), 1 Punkt je Team.' : '');
+  document.getElementById('tblNote').innerHTML = `Nur Grunddurchgang (GD). Punktevergabe: ${sys}. Sortierung: Punkte, dann Tordifferenz, dann erzielte Tore.` + (ties ? ' U = Unentschieden (vor Einführung der Overtime 1999/2000), 1 Punkt je Team.' : '') + (lines ? zoneNote(s) : '');
+  applyHL();
 }
 
 // CSV-Export (Excel, deutsches Gebietsschema: Semikolon, UTF-8 mit BOM)
@@ -1330,7 +1399,7 @@ function renderPO(){
   h += '</tbody></table></div>';
   h += `<p class="small muted">P[w] = (Gew. reg. + Gew. OT) / Spiele absolut, P[l] = (Loss reg. + Loss OT) / Spiele absolut. P[ges w] = 0,7 · P[w] der letzten 5 Duelle am selben Spielort + 0,3 · P[w] aller Duelle dort, getrennt für Heim- und Auswärtsspiele; P[ges l] entsprechend. Da es in den Playoffs kein Unentschieden gibt, werden P[ges w] und P[ges l] auf 100 % normiert. ${esc(A)} spielt in den Spielen 1, 3, 5 und 7 zu Hause.</p>`;
   const open = (window.innerWidth || 1024) >= 600;
-  h += `<figure><figcaption><h3>Alle möglichen Serienverläufe</h3><p id="treeDesc">Binomialbaum von links nach rechts: Jeder Knoten zeigt den Serienstand ${esc(A)}:${esc(B)} und die Wahrscheinlichkeit, ihn zu erreichen. Der Ast nach oben ist ein Sieg von ${esc(A)} (<span class="swatch sw-a"></span>blau), der Ast nach unten ein Sieg von ${esc(B)} (<span class="swatch sw-b"></span>ocker); an jedem Ast steht die Wahrscheinlichkeit dieses Spiels. H = Heimspiel von ${esc(A)}, A = Auswärtsspiel. Die Wahrscheinlichkeiten der Endstände stehen auch in der Tabelle darunter.</p></figcaption>`;
+  h += `<figure><figcaption><h3>Alle möglichen Serienverläufe</h3><p id="treeDesc">Binomialbaum von links nach rechts: Jeder Knoten zeigt den Serienstand ${esc(A)}:${esc(B)} und die Wahrscheinlichkeit, ihn zu erreichen. Der Ast nach oben ist ein Sieg von ${esc(A)} (<span class="swatch sw-a"></span>blau, durchgezogen), der Ast nach unten ein Sieg von ${esc(B)} (<span class="swatch sw-b"></span>dunkel, gestrichelt); an jedem Ast steht die Wahrscheinlichkeit dieses Spiels. H = Heimspiel von ${esc(A)}, A = Auswärtsspiel. Die Wahrscheinlichkeiten der Endstände stehen auch in der Tabelle darunter.</p></figcaption>`;
   h += `<details class="treebox"${open ? ' open' : ''}><summary>Baum anzeigen</summary><div class="tree">${treeSVG(pr, P, A, B, a0, b0)}</div></details></figure>`;
   h += `<h3>Wahrscheinlichkeit jedes Serienausgangs</h3><div class="tblwrap"><table><thead><tr><th scope="col" class="l">Ausgang</th><th scope="col">Spiele</th><th scope="col">in Prozent</th></tr></thead><tbody>`;
   outc.forEach(o => { h += `<tr><th scope="row" class="l"><span class="swatch ${o.win ? 'sw-a' : 'sw-b'}"></span>${o.lab}</th><td>${o.n}</td><td>${o.p>0?pct(o.p):'–'}</td></tr>`; });
