@@ -54,8 +54,11 @@ a:hover{text-decoration-thickness:2px}
 .tk-wrap{display:flex;align-items:stretch;gap:6px;padding-top:8px;padding-bottom:8px}
 .tk-btn{flex:0 0 36px;min-height:44px;background:transparent;color:var(--tinte);border:1px solid var(--tinte-hell);border-radius:2px;font:500 22px/1 var(--body);cursor:pointer}
 .tk-btn:hover{border-color:var(--blau);color:var(--blau)}
+.tk-btn[aria-disabled="true"]{opacity:.35;cursor:default}
+.tk-btn[aria-disabled="true"]:hover{border-color:var(--tinte-hell);color:var(--tinte)}
 .tk-track{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--tinte-hell) transparent;padding-bottom:2px}
 .tk-day{display:flex;gap:6px;flex:0 0 auto}
+.tk-day+.tk-day{border-left:1px solid var(--linie);padding-left:8px}
 .tk-date{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;width:46px;font:500 13px/1.3 var(--body);color:var(--tinte);scroll-snap-align:start}
 .tk-date span:last-child{color:var(--tinte-hell);font-weight:400}
 .tk-card{position:relative;flex:0 0 auto;width:118px;display:block;background:transparent;border:1px solid var(--linie);border-radius:2px;padding:6px 10px 7px;color:var(--tinte);text-decoration:none;scroll-snap-align:start}
@@ -331,10 +334,10 @@ ul.clog li{margin:6px 0}
 <body>
 <a class="skip" href="#inhalt" id="skipLink">Zum Inhalt springen</a>
 <div class="frame">
-  <section class="ticker" aria-label="Ergebnisse der letzten Spieltage">
+  <section class="ticker" id="tkSec" aria-label="Alle Spiele der laufenden Saison">
     <div class="wrap tk-wrap">
       <button class="tk-btn" id="tkPrev" type="button" aria-label="Frühere Spiele" title="Frühere Spiele"><span aria-hidden="true">‹</span></button>
-      <div class="tk-track" id="ticker" role="group" aria-label="Letzte Spieltage. Mit den Pfeiltasten wechselst du zwischen den Spielen."></div>
+      <div class="tk-track" id="ticker" role="group" aria-label="Alle Spieltage der Saison. Mit den Pfeiltasten wechselst du zwischen den Spielen."></div>
       <button class="tk-btn" id="tkNext" type="button" aria-label="Spätere Spiele" title="Spätere Spiele"><span aria-hidden="true">›</span></button>
     </div>
   </section>
@@ -540,6 +543,7 @@ ul.clog li{margin:6px 0}
     <p class="lead">Ich schreibe selbst keine Zeile Code. In einem ausführlichen Prompt beschreibe ich, was die Seite können soll: Datenquellen, Rechenregeln, Punktevergabe, Prüfsummen und Layout. Claude setzt das um, ich prüfe die Ergebnisse gegen die Excel-Datei. Mich reizt daran, dass aus Fachwissen und einer genauen Beschreibung ein Werkzeug entsteht, das funktioniert. Wo die KI danebenliegt, schreibe ich das dazu.</p>
     <h3>Änderungen zur Vorversion</h3>
     <ul class="clog">
+      <li><b>17. Dezember 2026:</b> Die Ergebnisleiste ganz oben zeigt jetzt alle Spiele der laufenden Saison statt nur der letzten drei Spieltermine, in ICE 26/27 sind das 199 Spiele an 44 Spieltagen vom 18.09. bis 13.12.2026. Beim Öffnen ist das neueste Spiel zu sehen. Mit den beiden Pfeilen links und rechts verschiebst du die Leiste zu früheren oder späteren Spielen, am Saisonanfang und beim neuesten Spiel ist der jeweilige Pfeil ausgegraut. Eine dünne Linie trennt die Spieltage. Wie bisher öffnet ein Klick auf ein Spiel Head-to-Head für die beiden Teams, und auf der Startseite bleibt die Leiste ausgeblendet. Datenstand, Tabellen und Rechenlogik sind unverändert.</li>
       <li><b>14. Dezember 2026:</b> Datenstand auf 13.12.2026 aktualisiert: fünf weitere Spiele der Saison ICE 26/27 ergänzt, OLL–PIV 4:3 und G99–RBS 2:3 nach Verlängerung (12.12.) sowie VSV–PIV 6:3, KAC–EHL 3:4 nach Verlängerung und HCB–HCP 5:3 (13.12.). Damit sind 199 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 199 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 12. Dezember. Neu ist auf der Seite „Tabelle“ die Auswahl Gesamt, Heim und Auswärts. Die Heimtabelle zählt nur die Heimspiele jedes Teams, die Auswärtstabelle nur die Auswärtsspiele, mit derselben Punktevergabe und Sortierung. In allen 29 Saisonen ergeben Heim und Auswärts zusammen in jeder Spalte genau die Gesamttabelle, und die Gesamttabellen selbst sind gleich geblieben. Die Ansicht steht in der Adresse und gilt auch für den CSV-Download.</li>
       <li><b>12. Dezember 2026:</b> Datenstand auf 11.12.2026 aktualisiert: drei weitere Spiele der Saison ICE 26/27 ergänzt, RBS–OLL 3:1 (10.12.) und VIC–EHL 3:2 (11.12.) aus der 30. Runde sowie das Nachtragsspiel HCP–KAC 2:0 aus der 16. Runde (11.12.). Damit sind 194 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 194 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 10. Dezember. Aussehen und Rechenlogik bleiben gleich.</li>
       <li><b>10. Dezember 2026 (2. Update):</b> Die Seite hat ein neues Aussehen nach dem Vorbild großer Eishockey-Ligen. Ganz oben steht jetzt überall eine Ergebnisleiste mit den Spielen der letzten drei Spieltermine. Ein Klick auf ein Spiel öffnet Head-to-Head für die beiden Teams. Die dunkle Navigation bleibt beim Scrollen sichtbar, auf dem Handy öffnet sie sich über „Menü“. Neu ist die Startseite mit dem letzten Spieltag, der Tabelle, vier Kennzahlen der laufenden Saison (Spiele, Tore pro Spiel, Verlängerung, Heimsiege) und einem Link zum Kärntner Derby. Der Inhalt ist hell oder dunkel, je nach Einstellung des Geräts, und jede Seite und Auswahl hat eine eigene Adresse zum Teilen. Daten, Rechenlogik und Pflichttexte sind gleich geblieben: Die Tabellen aller 29 Saisonen, Head-to-Head für 636 Paarungen und der Binomialbaum für 182 Paarungen ergeben auf der alten und der neuen Seite dieselben Zahlen.</li>
@@ -1116,10 +1120,10 @@ TABS.forEach((t, i) => {
 });
 
 // ---------- Ergebnisleiste ----------
-// gespielte Spiele der letzten drei Spieldaten der laufenden Saison (alle Runden), älter links
+// alle gespielten Spiele der laufenden Saison (alle Runden), nach Spieldatum gruppiert, älter links
 function tickerGames(){
   const list = GAMES.filter(g => g.s === CUR);
-  return [...new Set(list.map(g => g.d))].sort().slice(-3).map(d => ({d, games: list.filter(g => g.d === d)}));
+  return [...new Set(list.map(g => g.d))].sort().map(d => ({d, games: list.filter(g => g.d === d)}));
 }
 function tickerCard(g){
   const rH = res(g, g.h), ot = g.ot && rH !== 'T';
@@ -1130,7 +1134,8 @@ function tickerCard(g){
 }
 function renderTicker(){
   const el = document.getElementById('ticker'), days = tickerGames();
-  if (!days.length){ el.innerHTML = `<p class="tk-empty">Die Saison ${esc(SEASONS[CUR])} hat noch nicht begonnen.</p>`; return; }
+  document.getElementById('tkSec').setAttribute('aria-label', `Alle Spiele der Saison ${SEASONS[CUR]}`);
+  if (!days.length){ el.innerHTML = `<p class="tk-empty">Die Saison ${esc(SEASONS[CUR])} hat noch nicht begonnen.</p>`; tkButtons(); return; }
   el.innerHTML = days.map(({d, games}) => `<div class="tk-day" role="group" aria-label="${dLong(d)}">` +
     `<div class="tk-date" aria-hidden="true"><span>${WD[dObj(d).getUTCDay()]}</span> <span>${d.slice(8, 10)}.${d.slice(5, 7)}.</span></div>` +
     games.map(tickerCard).join('') + '</div>').join('');
@@ -1139,10 +1144,20 @@ function renderTicker(){
   tkToEnd();
 }
 // das neueste Spiel ist beim Laden sichtbar (ohne Animation, auch nachdem die Schriften geladen sind)
-function tkToEnd(){ const el = document.getElementById('ticker'); if (el.scrollTo) el.scrollTo({left: el.scrollWidth, behavior: 'instant'}); else el.scrollLeft = el.scrollWidth; }
+function tkToEnd(){ const el = document.getElementById('ticker'); if (el.scrollTo) el.scrollTo({left: el.scrollWidth, behavior: 'instant'}); else el.scrollLeft = el.scrollWidth; tkButtons(); }
+// Pfeile: am Saisonanfang ist „Frühere Spiele“ ausgegraut, beim neuesten Spiel „Spätere Spiele“ (bleiben fokussierbar)
+function tkButtons(){
+  const el = document.getElementById('ticker'), max = el.scrollWidth - el.clientWidth;
+  document.getElementById('tkPrev').setAttribute('aria-disabled', el.scrollLeft <= 1 ? 'true' : 'false');
+  document.getElementById('tkNext').setAttribute('aria-disabled', el.scrollLeft >= max - 1 ? 'true' : 'false');
+}
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(tkToEnd);
 window.addEventListener('load', tkToEnd);
 const tkTrack = document.getElementById('ticker');
+let tkRaf = 0;
+tkTrack.addEventListener('scroll', () => { if (!tkRaf) tkRaf = requestAnimationFrame(() => { tkRaf = 0; tkButtons(); }); }, {passive: true});
+window.addEventListener('resize', tkButtons);
+// ein Klick verschiebt die Leiste um knapp eine sichtbare Breite; die Karten rasten am linken Rand ein
 const tkScroll = dir => { const dx = dir * Math.max(160, tkTrack.clientWidth * 0.8); if (tkTrack.scrollBy) tkTrack.scrollBy({left: dx, behavior: 'auto'}); else tkTrack.scrollLeft += dx; };
 document.getElementById('tkPrev').addEventListener('click', () => tkScroll(-1));
 document.getElementById('tkNext').addEventListener('click', () => tkScroll(1));
