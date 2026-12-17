@@ -48,7 +48,7 @@ a:hover{text-decoration-thickness:2px}
 .skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--eis);color:var(--tinte);border:1px solid var(--tinte);padding:10px 14px;border-radius:2px}
 .skip:focus{top:8px}
 
-/* ===== Rahmen: Ergebnisleiste (nicht auf der Startseite), Kopf ===== */
+/* ===== Rahmen: Ergebnisleiste (auf allen Seiten), Kopf ===== */
 .frame{background:var(--eis);color:var(--tinte)}
 .ticker{border-bottom:1px solid var(--linie)}
 .tk-wrap{display:flex;align-items:stretch;gap:6px;padding-top:8px;padding-bottom:8px}
@@ -543,7 +543,7 @@ ul.clog li{margin:6px 0}
     <p class="lead">Ich schreibe selbst keine Zeile Code. In einem ausführlichen Prompt beschreibe ich, was die Seite können soll: Datenquellen, Rechenregeln, Punktevergabe, Prüfsummen und Layout. Claude setzt das um, ich prüfe die Ergebnisse gegen die Excel-Datei. Mich reizt daran, dass aus Fachwissen und einer genauen Beschreibung ein Werkzeug entsteht, das funktioniert. Wo die KI danebenliegt, schreibe ich das dazu.</p>
     <h3>Änderungen zur Vorversion</h3>
     <ul class="clog">
-      <li><b>17. Dezember 2026:</b> Die Ergebnisleiste ganz oben zeigt jetzt alle Spiele der laufenden Saison statt nur der letzten drei Spieltermine, in ICE 26/27 sind das 199 Spiele an 44 Spieltagen vom 18.09. bis 13.12.2026. Beim Öffnen ist das neueste Spiel zu sehen. Mit den beiden Pfeilen links und rechts verschiebst du die Leiste zu früheren oder späteren Spielen, am Saisonanfang und beim neuesten Spiel ist der jeweilige Pfeil ausgegraut. Eine dünne Linie trennt die Spieltage. Wie bisher öffnet ein Klick auf ein Spiel Head-to-Head für die beiden Teams, und auf der Startseite bleibt die Leiste ausgeblendet. Datenstand, Tabellen und Rechenlogik sind unverändert.</li>
+      <li><b>17. Dezember 2026:</b> Die Ergebnisleiste ganz oben zeigt jetzt alle Spiele der laufenden Saison statt nur der letzten drei Spieltermine, in ICE 26/27 sind das 199 Spiele an 44 Spieltagen vom 18.09. bis 13.12.2026. Beim Öffnen ist das neueste Spiel zu sehen. Mit den beiden Pfeilen links und rechts verschiebst du die Leiste zu früheren oder späteren Spielen, am Saisonanfang und beim neuesten Spiel ist der jeweilige Pfeil ausgegraut. Eine dünne Linie trennt die Spieltage. Wie bisher öffnet ein Klick auf ein Spiel Head-to-Head für die beiden Teams. Die Leiste steht jetzt auf allen Seiten, auch wieder auf der Startseite. Datenstand, Tabellen und Rechenlogik sind unverändert.</li>
       <li><b>14. Dezember 2026:</b> Datenstand auf 13.12.2026 aktualisiert: fünf weitere Spiele der Saison ICE 26/27 ergänzt, OLL–PIV 4:3 und G99–RBS 2:3 nach Verlängerung (12.12.) sowie VSV–PIV 6:3, KAC–EHL 3:4 nach Verlängerung und HCB–HCP 5:3 (13.12.). Damit sind 199 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 199 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 12. Dezember. Neu ist auf der Seite „Tabelle“ die Auswahl Gesamt, Heim und Auswärts. Die Heimtabelle zählt nur die Heimspiele jedes Teams, die Auswärtstabelle nur die Auswärtsspiele, mit derselben Punktevergabe und Sortierung. In allen 29 Saisonen ergeben Heim und Auswärts zusammen in jeder Spalte genau die Gesamttabelle, und die Gesamttabellen selbst sind gleich geblieben. Die Ansicht steht in der Adresse und gilt auch für den CSV-Download.</li>
       <li><b>12. Dezember 2026:</b> Datenstand auf 11.12.2026 aktualisiert: drei weitere Spiele der Saison ICE 26/27 ergänzt, RBS–OLL 3:1 (10.12.) und VIC–EHL 3:2 (11.12.) aus der 30. Runde sowie das Nachtragsspiel HCP–KAC 2:0 aus der 16. Runde (11.12.). Damit sind 194 Spiele des Grunddurchgangs erfasst. Erneuter Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle, Meister, Teams): Alle 194 Spiele und die Tabelle ICE 26/27 stimmen in Werten und Reihung mit den offiziellen Daten überein. Alle anderen Saisonen sind unverändert zum Abgleich vom 10. Dezember. Aussehen und Rechenlogik bleiben gleich.</li>
       <li><b>10. Dezember 2026 (2. Update):</b> Die Seite hat ein neues Aussehen nach dem Vorbild großer Eishockey-Ligen. Ganz oben steht jetzt überall eine Ergebnisleiste mit den Spielen der letzten drei Spieltermine. Ein Klick auf ein Spiel öffnet Head-to-Head für die beiden Teams. Die dunkle Navigation bleibt beim Scrollen sichtbar, auf dem Handy öffnet sie sich über „Menü“. Neu ist die Startseite mit dem letzten Spieltag, der Tabelle, vier Kennzahlen der laufenden Saison (Spiele, Tore pro Spiel, Verlängerung, Heimsiege) und einem Link zum Kärntner Derby. Der Inhalt ist hell oder dunkel, je nach Einstellung des Geräts, und jede Seite und Auswahl hat eine eigene Adresse zum Teilen. Daten, Rechenlogik und Pflichttexte sind gleich geblieben: Die Tabellen aller 29 Saisonen, Head-to-Head für 636 Paarungen und der Binomialbaum für 182 Paarungen ergeben auf der alten und der neuen Seite dieselben Zahlen.</li>
@@ -1074,10 +1074,6 @@ function route(initial){
     if (a.dataset.page === r.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   curPage = r.page;
-  // v7: keine Ergebnisleiste auf der Startseite; wird sie wieder sichtbar, steht das neueste Spiel im Blick
-  const tkSec = document.querySelector('.ticker'), tkWasHidden = tkSec.hidden;
-  tkSec.hidden = r.page === 'start';
-  if (tkWasHidden && !tkSec.hidden) tkToEnd();
   if (r.sub) showSub(r.sub, false);
   applyParams(r.page, r.sub, r.q);
   document.title = r.page === 'start' ? 'ICE Hockey Statistiken – Exilkärntner'
