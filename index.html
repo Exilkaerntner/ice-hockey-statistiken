@@ -129,11 +129,6 @@ input.num[aria-invalid="true"]{border-color:var(--rot);border-width:2px}
 button.plq{min-height:28px;cursor:pointer;font-family:var(--body)}
 button.plq:hover,button.plq[aria-pressed="true"]{background:var(--blau);border-color:var(--blau)}
 
-/* Teamzeile (Startseite, unter Tabelle und Spieltag) */
-.teamrow{list-style:none;margin:30px 0 0;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--linie)}
-.teamrow a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:var(--tinte)}
-.teamrow a .plq{font-size:15px}
-.teamrow a:hover .plq{background:var(--blau);border-color:var(--blau)}
 
 /* Kennzahlen (Monte-Carlo): Werte nebeneinander, getrennt durch Linien, keine Kacheln */
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 24px;margin:12px 0 6px;border-top:1px solid var(--tinte)}
@@ -276,13 +271,14 @@ details.treebox summary{min-height:44px;display:flex;align-items:center;padding:
 .tree svg{display:block;font-family:var(--body)}
 .tree .ea{stroke:var(--team-a)}
 .tree .eb{stroke:var(--team-b);stroke-dasharray:5 3}
-.tree .el{fill:var(--tinte-hell);font-size:11px}
+.tree .el{fill:var(--tinte-hell);font-size:13px}
 .tree .nd{fill:var(--eis);stroke:var(--tinte-hell)}
 .tree .nd.ta{fill:var(--eis);stroke:var(--team-a);stroke-width:2}
 .tree .nd.tb{fill:var(--eis);stroke:var(--team-b);stroke-width:2;stroke-dasharray:4 2}
-.tree .nt{fill:var(--tinte);font-size:12px;font-weight:500}
-.tree .np{fill:var(--tinte-hell);font-size:10.5px}
-.tree .hd{fill:var(--tinte-hell);font-size:12px}
+.tree .nt{fill:var(--tinte);font-size:13px;font-weight:500}
+.tree .np{fill:var(--tinte-hell);font-size:13px}
+.tree .hd{fill:var(--tinte-hell);font-size:13px}
+.tree .nk{font-size:13px;font-weight:500}.tree .ka{fill:var(--team-a)}.tree .kb{fill:var(--team-b)}
 .seriesbar{display:none;margin:12px 0}
 .seriesbar .sb{display:flex;height:14px;gap:2px}
 .seriesbar .sa{background:var(--team-a);border-radius:2px 0 0 2px}
@@ -325,6 +321,7 @@ details.treebox summary{min-height:44px;display:flex;align-items:center;padding:
 .profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;margin-top:6px}
 @media (max-width:599px){.profile{grid-template-columns:1fr}}
 .avatar{width:96px;height:96px;border-radius:2px;background:var(--tinte);color:var(--eis);display:grid;place-items:center;font:500 36px var(--body)}
+.visits{margin:28px 0 0;font-size:13px;color:var(--tinte-hell);font-variant-numeric:tabular-nums}
 ul.clog{padding-left:20px;max-width:90ch}
 ul.clog li{margin:6px 0}
 
@@ -416,7 +413,6 @@ figure{background:var(--eis)}
       <p class="more"><a href="#spiele">Alle Spiele →</a></p>
     </aside>
   </div>
-  <ul class="teamrow" id="teamRow" aria-label="Aktive Teams. Ein Klick zeigt alle Spiele des Teams."></ul>
   <p class="derby"><a href="#statistiken/h2h?a=KAC&amp;b=VSV"><span class="derby-t">Kärntner Derby</span> <span class="plq" title="EC KAC">KAC</span> gegen <span class="plq" title="EC iDM Wärmepumpen VSV">VSV</span></a></p>
 </section>
 
@@ -572,6 +568,8 @@ figure{background:var(--eis)}
     <p class="lead">Ich schreibe selbst keine Zeile Code. In einem ausführlichen Prompt beschreibe ich, was die Seite können soll: Datenquellen, Rechenregeln, Punktevergabe, Prüfsummen und Layout. Claude setzt das um, ich prüfe die Ergebnisse gegen die Excel-Datei. Mich reizt daran, dass aus Fachwissen und einer genauen Beschreibung ein Werkzeug entsteht, das funktioniert. Wo die KI danebenliegt, schreibe ich das dazu.</p>
     <h3>Änderungen zur Vorversion</h3>
     <ul class="clog">
+      <li><b>21. Dezember 2026 (2. Update):</b> Datenstand unverändert (20.12.2026, 219 Spiele des Grunddurchgangs ICE 26/27). Neu ist ein Besucherzähler ganz unten auf dieser Seite. Er zeigt die Besuche von heute und die des laufenden Monats, Neuladen zählt nicht doppelt. Gespeichert werden beim Anbieter Cloudflare nur Datum und Anzahl. Auf der Startseite ist die Teamzeile weggefallen. Unter „Letzter Spieltag“ hebt ein Klick auf ein Kürzel das Team hervor, und die Hervorhebung wirkt jetzt auch in den Spielzeilen von Head-to-Head. Im Binomialbaum ist die Schrift größer, und an jedem Endstand steht das Kürzel des Siegers. Aus den bekannten Problemen sind drei Punkte entfernt, weil sie erledigt und geprüft sind. „Kein Dropdown-Menü für Runden mehr“: Die Seite „Tabelle“ hat kein Auswahlmenü für Runden. Serienwahrscheinlichkeiten: Für 182 Paarungen wurden alle acht Endstände aus den Spieldaten nachgerechnet, ohne Abweichung. Erfundene URLs: Alle 14 Vereinsadressen und die übrigen Links entsprechen den Vorgaben. Daten und Rechenlogik bleiben gleich.</li>
+      <li><b>21. Dezember 2026:</b> Sieben Spiele vom 20.12.2026 ergänzt: FTC–VSV 5:6, AVS–HCP 1:5, VIC–RBS 4:3, MHC–G99 1:2 nach Verlängerung, KAC–PIV 1:5, BWL–HCI 4:3 nach Penaltyschießen und HCB–OLL 2:5. Damit sind 219 Spiele des Grunddurchgangs ICE 26/27 erfasst. Abgleich mit ice.hockey am 21.12.: Alle 219 Spiele stimmen einzeln überein, die übrigen Saisonen zeigen dasselbe Ergebnis wie bisher. Neuer Hintergrund: Hinter dem Inhalt liegt jetzt ein Eishockeyfeld mit Bande, Toren, Torlinien, blauen Linien, Mittellinie und Bullykreisen. Unter dem Text sind die Linien blass, damit alles lesbar bleibt. Auf dem Handy steht das Feld hochkant. Die Diagramme behalten einen einfarbigen Grund, damit ihre Farben stimmen. Behoben: Auf der Seite „Tabelle“ fehlten auf breiten Bildschirmen die Spaltenköpfe „#“ und „Kürzel“, weil sie hinter der ersten Zeile lagen. Texte und Rechenlogik bleiben gleich.</li>
       <li><b>20. Dezember 2026:</b> Datenstand unverändert (19.12.2026, 212 Spiele des Grunddurchgangs ICE 26/27). MHC–G99 2:6 vom 19.12. steht jetzt in der Excel-Datei und wird von dort eingelesen; bisher kam das Spiel aus den offiziellen Daten von ice.hockey. Abgleich mit ice.hockey am 20.12.: Alle 212 Spiele stimmen einzeln überein, die übrigen Saisonen zeigen dasselbe Ergebnis wie bisher. Aussehen und Rechenlogik bleiben gleich.</li>
       <li><b>19. Dezember 2026 (3. Update):</b> Datenstand auf 19.12.2026 aktualisiert: MHC–G99 2:6 vom selben Tag ergänzt, damit sind 212 Spiele des Grunddurchgangs erfasst. Das Spiel steht noch nicht in der Excel-Datei und kommt aus den offiziellen Daten von ice.hockey. Linz und Fehérvár haben jetzt dieselben Kürzel wie bei der Liga, BWL statt EHL und AVS statt AVSF. Das gilt für alle Saisonen, die Tabellen, die Links-Seite und den CSV-Download; ältere Einträge in dieser Liste nennen noch die alten Kürzel. Alte Links mit EHL oder AVSF führen weiter zum richtigen Team. Die Schriften Archivo und Big Shoulders Display stecken jetzt in der Seite selbst, beim Aufruf geht keine Anfrage mehr an Google Fonts. Ein hervorgehobenes Team bekommt links einen blauen statt eines hellblauen Balkens. Abgleich mit ice.hockey: Alle 212 Spiele stimmen einzeln überein, die Tabelle in allen Werten und in der Reihung. Die übrigen Saisonen zeigen dasselbe Ergebnis wie bisher. Tabellen aller 29 Saisonen, Head-to-Head für 636 Paarungen und Binomialbaum für 182 Paarungen liefern vor und nach der Umstellung der Kürzel dieselben Zahlen.</li>
       <li><b>19. Dezember 2026 (2. Update):</b> Die zwölf Spiele vom 16. und 18.12.2026 stehen jetzt in der Excel-Datei und werden von dort eingelesen. Zwei Eingabefehler wurden dabei nach den offiziellen Daten korrigiert: Die sieben Spiele der 29. Runde standen mit dem 16.10. statt dem 16.12.2026 in der Datei, HCB–FTC mit 5:5 statt 8:5. Die Seite zeigt damit dieselben 211 Spiele des Grunddurchgangs wie bisher, mit denselben Ergebnissen. Abgleich mit ice.hockey (Spielplan aller Saisonen ab 2000/01, Tabelle ICE 26/27): Alle 211 Spiele stimmen einzeln überein, die Tabelle in allen Werten und in der Reihung. Die übrigen Saisonen sind unverändert zum Abgleich vom 14. Dezember. Nachgetragen ist der fehlende Eintrag vom 16. Dezember zur Neugestaltung „Eisfläche“. Aussehen und Rechenlogik bleiben gleich.</li>
@@ -621,16 +619,14 @@ figure{background:var(--eis)}
       <li><b>Bekannte Probleme:</b>
         <ul>
           <li>In der Statistik neigt Claude noch zur Phantasie. Es wird daran gearbeitet.</li>
-          <li>Umbau der Tabelle: Kein Dropdown-Menü für Runden mehr.</li>
           <li>Die KI stellt die Saisons der ICE Hockey League korrekt dar. Ältere Saisons (vor ICEHL) sind fehlerhaft.</li>
-          <li>Die Serienwahrscheinlichkeiten auf der Seite „Playoffs“ sind nicht korrekt (Stand: 12. März 2026).</li>
-          <li>Claude „erfindet“ noch URLs. Claude arbeitet an der Behebung.</li>
           <li>Abgleich mit ice.hockey (Stand: 21. Dezember 2026): In den Saisonen EBEL 06/07 bis 12/13 fehlen 544 Spiele des Grunddurchgangs, vor allem mit Jesenice, Zagreb und Znojmo (06/07: 56, 07/08: 46, 08/09: 54, 09/10: 102, 10/11: 100, 11/12: 132, 12/13: 54). Die Tabellen dieser Saisonen sind deshalb unvollständig, die Playoff-Spiele sind vollständig. Das Finalspiel OLL–RBS 0:5 vom 20.03.2008 fehlt in den offiziellen Daten, ist hier aber enthalten: Ohne dieses Spiel hätte Salzburg im Finale 2007/08 nur drei Siege. In BL 00/01, BL 01/02 und BL 02/03 sind die Spieldaten Platzhalter; in BL 02/03 sind zudem 14 Playoff-Spiele als Grunddurchgang erfasst. In BL 00/01 und BL 01/02 weichen die Verlängerungs-Kennzeichen von den offiziellen Daten ab; in BL 01/02 steht das Spiel G99–VSV in der Datenbasis 5:3, offiziell 3:5.</li>
           <li>Reihung bei Punktgleichheit: Die Liga reiht bis zum 50. Spieltag nach der Tordifferenz, danach nach den direkten Duellen. Die Tabelle dieser Seite sortiert immer nach Punkten, Tordifferenz und erzielten Toren, bei völligem Gleichstand alphabetisch nach Kürzel. Beispiel ICE 26/27: Am 21.10.2026 waren G99 und VIC in Punkten, Toren und Gegentoren gleichauf. Die Liga reihte VIC vor G99, diese Seite G99 vor VIC. Seit dem 23.10.2026 stimmt die Reihung wieder überein.</li>
         </ul>
       </li>
     </ul>
   </section>
+  <p class="visits" id="visits">Besuche werden geladen …</p>
 </section>
 
 </div></main>
@@ -638,6 +634,7 @@ figure{background:var(--eis)}
   <div class="wrap foot-wrap">
     <p><b>Hobby-Projekt – keine offizielle Seite der ICE Hockey League</b></p>
     <p>Fragen und Hinweise an manfred.stueckler@gmail.com · Offizielle Quelle: <a href="https://www.ice.hockey/" target="_blank" rel="noopener">ice.hockey</a> · <span id="footStand"></span></p>
+    <p id="footZaehler">Besucherzähler: Beim Öffnen von „Wer bin ich“ geht eine Anfrage an Cloudflare. Der Zähler speichert nur die Zahl der Besuche je Tag und Monat, keine IP-Adressen und keine Kennungen. Er setzt keine Cookies. Damit Neuladen nicht doppelt zählt, merkt sich dein Browser das Datum, bis du den Tab schließt.</p>
     <p>Erstellt mit <a href="https://claude.ai/" target="_blank" rel="noopener">Claude AI</a></p>
   </div>
 </footer>
@@ -951,13 +948,13 @@ function seasonSentence(k){
     : `${pOT} gehen in die Verlängerung`;
   return `${k.n === 1 ? 'Ein Spiel' : fmtInt(k.n) + ' Spiele'}, ${f1(k.gpg)} Tore pro Spiel, ${ot}, und die Heimmannschaft gewinnt in ${f1(k.homeShare * 100)}\u00a0% der Fälle.`;
 }
-// Team hervorheben: Kürzel in den Tabellen sind Schaltflächen; gilt für alle Tabellen und „Letzter Spieltag“
+// Team hervorheben: Kürzel in den Tabellen sind Schaltflächen; gilt für alle Tabellen und Spielzeilen
 const plaqueBtn = c => `<button type="button" class="plq" data-hl="${esc(c)}" aria-pressed="false" aria-label="${esc(c)} (${esc(tn(c))}) hervorheben" title="${esc(tn(c))}">${esc(c)}</button>`;
 let hlTeam = '';
 function applyHL(){
   document.querySelectorAll('tr[data-team]').forEach(tr => tr.classList.toggle('hl', !!hlTeam && tr.dataset.team === hlTeam));
   document.querySelectorAll('button.plq[data-hl]').forEach(b => b.setAttribute('aria-pressed', hlTeam && b.dataset.hl === hlTeam ? 'true' : 'false'));
-  document.querySelectorAll('#lastDay .gm[data-teams]').forEach(li => li.classList.toggle('hl', !!hlTeam && li.dataset.teams.split(' ').includes(hlTeam)));
+  document.querySelectorAll('.gm[data-teams]').forEach(li => li.classList.toggle('hl', !!hlTeam && li.dataset.teams.split(' ').includes(hlTeam)));
 }
 function toggleHL(c){ hlTeam = hlTeam === c ? '' : c; applyHL(); }
 document.addEventListener('click', ev => {
@@ -969,11 +966,12 @@ document.addEventListener('click', ev => {
 function gameRow(g, o = {}){
   const rH = res(g, g.h), wH = rH === 'W' || rH === 'OTW', wA = rH === 'L' || rH === 'OTL';
   const meta = [o.season ? esc(SEASONS[g.s]) : '', roundLabel(g), g.ot && rH !== 'T' ? 'n. V.' : '', rH === 'T' ? 'unentschieden' : ''].filter(Boolean).join(' · ');
+  const plq = o.btn ? plaqueBtn : plaque;
   let out = '';
   if (o.A){ const r = res(g, o.A); out = ` · <span class="gm-out ${r === 'W' || r === 'OTW' ? 'pos' : r === 'T' ? '' : 'neg'}">${OUT_CODE[r]} · ${OUT_LAB[r]}</span>`; }
-  return `<li class="gm" data-teams="${g.h} ${g.a}"><span class="gm-h${wH ? ' win' : ''}"><span class="gm-name">${esc(tn(g.h))}</span>${plaque(g.h)}</span>` +
+  return `<li class="gm" data-teams="${g.h} ${g.a}"><span class="gm-h${wH ? ' win' : ''}"><span class="gm-name">${esc(tn(g.h))}</span>${plq(g.h)}</span>` +
     `<span class="gm-s">${wH ? `<b>${g.gh}</b>` : g.gh} : ${wA ? `<b>${g.ga}</b>` : g.ga}</span>` +
-    `<span class="gm-a${wA ? ' win' : ''}">${plaque(g.a)}<span class="gm-name">${esc(tn(g.a))}</span></span>` +
+    `<span class="gm-a${wA ? ' win' : ''}">${plq(g.a)}<span class="gm-name">${esc(tn(g.a))}</span></span>` +
     `<span class="gm-m">${meta}${out}</span></li>`;
 }
 // Spiele nach Datum gruppiert, das Datum als Zwischenüberschrift
@@ -1119,6 +1117,7 @@ function route(initial){
   document.title = r.page === 'start' ? 'ICE Hockey Statistiken – Exilkärntner'
     : `${r.sub ? SUB_TITLES[r.sub] + ' – ' : ''}${TITLES[r.page]} – ICE Hockey Statistiken`;
   closeMenu();
+  if (changedPage && r.page === 'wer-bin-ich') visitStart();
   if (changedPage && !initial){
     window.scrollTo(0, 0);
     const h = document.querySelector('#' + PAGES[r.page] + ' h1');
@@ -1232,13 +1231,12 @@ function renderStart(){
   document.getElementById('startSentence').textContent = seasonSentence(k);
   const list = GAMES.filter(g => g.s === s), ds = [...new Set(list.map(g => g.d))].sort().slice(-2).reverse();
   document.getElementById('lastDay').innerHTML = ds.length
-    ? gameGroups(ds.flatMap(d => list.filter(g => g.d === d)), 'h3', {})
+    ? gameGroups(ds.flatMap(d => list.filter(g => g.d === d)), 'h3', {btn: true})
     : '<p class="muted">Noch keine Spiele.</p>';
   document.getElementById('hMini').textContent = `Tabelle ${SEASONS[s]}`;
   document.getElementById('miniTable').innerHTML = miniTable(s);
   applyHL();
 }
-document.getElementById('teamRow').innerHTML = ACTIVE.map(c => `<li><a href="#spiele?a=${c}" title="Alle Spiele von ${esc(tn(c))}">${plaque(c)}</a></li>`).join('');
 
 // ---------- Tabelle ----------
 const selSeason = document.getElementById('selSeason');
@@ -1384,6 +1382,7 @@ function renderH2H(){
   h += `<div id="h2hLast">${gameGroups(st.lastList.slice().reverse(), 'h4', {A, season: true})}</div>`;
   h += `<p class="small muted">Test = Gew. reg. + Gew. OT + TIE + Loss OT + Loss reg.; muss „Spiele absolut“ entsprechen. TIE = Unentschieden (gleiches Ergebnis oder Spiele des Grunddurchgangs vor Einführung der Overtime 1999/2000 mit Kennzeichen TIE). Playoff- und Derbyspiele, die vor 1999/2000 in der Verlängerung entschieden wurden, zählen als Gew. OT bzw. Loss OT.</p>`;
   out.innerHTML = h;
+  applyHL();
 }
 // Schnellauswahl H2H
 document.getElementById('hChips').innerHTML = `<span class="chips-t">Playoff-Paarungen ${esc(SEASONS[PO_SEASON])} (Schnellauswahl):</span>` +
@@ -1465,9 +1464,9 @@ function renderPO(){
   out.innerHTML = h;
 }
 function treeSVG(pr, P, A, B, a0, b0){
-  const n0 = a0 + b0, cols = 7 - n0 + 1, W = Math.max(760, cols * 120 + 60), H = 340;
-  const x = n => 50 + (n - n0) * ((W - 110) / Math.max(1, 7 - n0));
-  const y = d => H/2 + 5 - d * 33;
+  const n0 = a0 + b0, cols = 7 - n0 + 1, W = Math.max(760, cols * 120 + 60) + 40, H = 472;
+  const x = n => 50 + (n - n0) * ((W - 150) / Math.max(1, 7 - n0));
+  const y = d => H/2 + 9 - d * 50;
   let edges = '', nodes = '', labels = '';
   for (let n = 0; n <= 7; n++) labels += n >= n0 ? `<text class="hd" x="${x(n)}" y="14" text-anchor="middle">${n===0?'Start':'Spiel '+n}${n>0?(n%2?' · H':' · A'):''}</text>` : '';
   const keys = Object.keys(P).map(k => k.split(',').map(Number));
@@ -1477,14 +1476,14 @@ function treeSVG(pr, P, A, B, a0, b0){
     [[a+1,b,p,'ea'],[a,b+1,1-p,'eb']].forEach(([a2,b2,q,cls]) => {
       const x2 = x(n+1), y2 = y(a2-b2);
       edges += `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="2"/>`;
-      edges += `<text class="el" x="${(x1+x2)/2}" y="${(y1+y2)/2 + (a2>a?-5:12)}" text-anchor="middle">${(q*100).toFixed(1).replace('.', ',')} %</text>`;
+      edges += `<text class="el" x="${(x1+x2)/2}" y="${(y1+y2)/2 + (a2>a?-11:21)}" text-anchor="middle">${(q*100).toFixed(1).replace('.', ',')} %</text>`;
     });
   });
   keys.forEach(([a,b]) => {
     const n = a + b, pr2 = P[a+','+b], cls = a === 4 ? 'nd ta' : b === 4 ? 'nd tb' : 'nd';
-    nodes += `<g><rect class="${cls}" x="${x(n)-30}" y="${y(a-b)-15}" width="60" height="30" rx="4"/><text class="nt" x="${x(n)}" y="${y(a-b)-2}" text-anchor="middle">${a}:${b}</text><text class="np" x="${x(n)}" y="${y(a-b)+10}" text-anchor="middle">${(pr2*100).toFixed(1).replace('.', ',')} %</text></g>`;
+    nodes += `<g><rect class="${cls}" x="${x(n)-32}" y="${y(a-b)-19}" width="64" height="38" rx="2"/><text class="nt" x="${x(n)}" y="${y(a-b)-3}" text-anchor="middle">${a}:${b}</text><text class="np" x="${x(n)}" y="${y(a-b)+13}" text-anchor="middle">${(pr2*100).toFixed(1).replace('.', ',')} %</text>${a === 4 || b === 4 ? `<text class="nk ${a === 4 ? 'ka' : 'kb'}" x="${x(n)+38}" y="${y(a-b)+5}">${esc(a === 4 ? A : B)}</text>` : ''}</g>`;
   });
-  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="treeTitle" aria-describedby="treeDesc"><title id="treeTitle">Binomialbaum ${esc(A)} gegen ${esc(B)}</title>${labels}${edges}${nodes}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="treeTitle" aria-describedby="treeDesc"><title id="treeTitle">Binomialbaum ${esc(A)} gegen ${esc(B)}</title>${labels}${edges}${nodes}</svg>`;
 }
 
 // ---------- Poisson ----------
@@ -1662,6 +1661,42 @@ document.getElementById('linksLeague').innerHTML = LEAGUE.map(lc).join('');
 const teamLink = c => lc([TEAMS[c].n, TEAMS[c].url, `${TEAMS[c].ort}. Offizielle Vereinsseite mit Spielplan, Tickets und Neuigkeiten aus erster Hand.`, c]);
 document.getElementById('linksAT').innerHTML = ['KAC','VSV','RBS','VIC','HCI','G99','BWL','PIV'].map(teamLink).join('');
 document.getElementById('linksINT').innerHTML = ['HCB','HCP','AVS','FTC','OLL','MHC'].map(teamLink).join('');
+
+// ---------- Besucherzähler (nur „Wer bin ich“, seit 21.12.2026) ----------
+// Zählt höchstens einmal je Browser-Sitzung und Tag (Zeit in Wien). Der Dienst speichert nur Datum und Anzahl; im Browser liegt bis zum
+// Schließen des Tabs nur das Datum. Unter einer anderen Adresse als der Homepage (Vorschau) wird gelesen, aber nicht gezählt.
+const ZAEHLER = 'https://ice-hockey-zaehler.manfred-stueckler.workers.dev';
+const ZAEHLT_AUF = 'https://exilkaerntner.github.io';
+const visitBox = document.getElementById('visits');
+let visitMark = '', visitBusy = false;
+function wienTag(){
+  const t = new Intl.DateTimeFormat('de-AT', {timeZone: 'Europe/Vienna', day: '2-digit', month: '2-digit', year: 'numeric'}).formatToParts(new Date());
+  return ['day', 'month', 'year'].map(k => t.find(x => x.type === k).value).join('.');
+}
+function visitFail(){ visitBox.textContent = 'Zähler derzeit nicht verfügbar'; }
+// zeigt nur vollständige, plausible Werte; alles andere gilt als Ausfall
+function visitShow(d){
+  const m = /^(0[1-9]|1[0-2])\.(\d{4})$/.exec(d.monat), zahl = n => Number.isInteger(n) && n >= 0;
+  if (!m || !zahl(d.heute) || !zahl(d.imMonat) || d.imMonat < d.heute) throw new Error('Antwort unvollständig');
+  visitBox.textContent = `Besuche heute: ${fmtInt(d.heute)} · Besuche im ${MON[m[1] - 1]} ${m[2]}: ${fmtInt(d.imMonat)}`;
+}
+async function visitStart(){
+  if (visitBusy) return;
+  if (typeof fetch !== 'function'){ visitFail(); return; }
+  const merken = tag => { visitMark = tag; try { if (tag) sessionStorage.setItem('besuch', tag); else sessionStorage.removeItem('besuch'); } catch (e) { /* Speicher gesperrt: gilt bis zum Neuladen */ } };
+  let mark = visitMark;
+  try { mark = sessionStorage.getItem('besuch') || mark; } catch (e) { /* Speicher gesperrt */ }
+  const heute = wienTag(), zaehlen = location.origin === ZAEHLT_AUF && mark !== heute;
+  if (zaehlen) merken(heute);   // vor dem Senden: lieber ein Besuch zu wenig als einer doppelt
+  const stopp = new AbortController(), uhr = setTimeout(() => stopp.abort(), 8000);
+  visitBusy = true;
+  try {
+    const r = await fetch(ZAEHLER + (zaehlen ? '/besuch' : '/stand'), {method: zaehlen ? 'POST' : 'GET', credentials: 'omit', cache: 'no-store', signal: stopp.signal});
+    if (!r.ok){ if (zaehlen) merken(''); throw new Error('Status ' + r.status); }   // sicher nicht gezählt
+    visitShow(await r.json());
+  } catch (e) { visitFail(); }
+  clearTimeout(uhr); visitBusy = false;
+}
 
 // ---------- Start ----------
 renderTicker(); renderStart(); renderTable(); renderGames(); renderH2H(); fillState(); renderPO(); renderPoisson();
